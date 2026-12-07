@@ -9,59 +9,63 @@
 ## 1. 信息架构与结构树
 
 ```text
-.dict-data-page → DictDataPanel
+.page
+└─ 自定义布局（详见源码 template）
 ```
 
-> 路由薄页仅挂载 DictDataPanel（与字典类型抽屉复用）。
+> 路由页仅挂载 `DictDataPanel`（常由字典类型抽屉复用）。
 
-滚动：表体/抽屉/卡片内部滚动；页面根交给壳，勿重复叠加白卡 padding（本页若自带页头说明除外）。
+滚动容器：表体/抽屉正文/自定义 scroll 区在组件内部；页面根通常 `height:100%; overflow:hidden` 或交给壳。
 
 ## 2. 尺寸与样式 Token
 
 | 元素 | 尺寸/色/圆角/边框/字号 | Token 或字面量 |
 |------|------------------------|----------------|
-| 容器 | height 100% / 跟随壳 | SystemPageLayout |
-| 密度 | 系统页常用 small；编辑 top label | Naive / AiCrud |
+| 页面容器 | height:100% / 跟随 SystemPageLayout | 壳层 |
+| 色板 | 背景/字色/边框 | `--bg-*` `--text-*` `--border-light` `--primary-color` |
+| 控件尺寸 | 工具按钮多为 size=small | Naive size |
 
-色板优先 `--bg-primary` / `--bg-secondary` / `--text-*` / `--border-light` / `--primary-color`。
+补充：对照源码 `<style>`；未写死处继承主题与 AiCrud/Naive 默认密度（系统页常用 small）。
 
 ## 3. 状态表
 
 | 状态 | 视觉 | 触发 |
 |------|------|------|
-| 默认 | 主列表/主面板 | 进入路由 |
-| Loading | 表 loading / 按钮 loading | 请求中 |
-| 空 | AiCrud/NEmpty 默认 | 无数据 |
+| 默认列表/主视图 | AiCrud 或自定义主区可见 | 进入路由 |
+| Loading | 表格/Spin/按钮 loading | 请求中 |
+| 空数据 | 组件内置空态 / n-empty | 无记录 |
 
 ## 4. 交互步骤
 
-1. 进入 `PAGE.system.dictData`（组件 `DictData`），完成首屏加载。
-2. 按页头/工具区完成筛选与主操作（见源码）。
-3. 提交成功刷新列表；失败保留表单并 message。
-4. 路由薄页仅挂载 DictDataPanel（与字典类型抽屉复用）。
-5. 快捷习惯：搜索 Enter；弹层 Esc（若 mask 允许）。
+1. 进入 `PAGE.system.dictData`，壳层 `SystemPageLayout` 包裹；组件名 `DictData`。
+2. 按页面顶栏/分段完成主操作（见源码按钮区）。
+3. 行内操作打开详情或编辑；确认类操作走 dialog/message。
+4. 提交成功刷新列表；失败保留表单并提示。
+5. 无全局页面快捷键时，沿用输入框 Enter 查询、Esc 关弹（Naive 默认）等习惯。
+6. 特化：路由页仅挂载 `DictDataPanel`（常由字典类型抽屉复用）。
 
 ## 5. 子组件与数据依赖
 
-- UI 依赖：`SystemTableCell`。
-- 源码规模：dictData.vue≈26 行, components/DictDataPanel.vue≈1041 行。
-- 数据接口见源码 request/api 调用。
-- 影响 UI 的字段：名称/编码/状态字典、时间列、行操作；详情 fields 以页内 columns/schema 为准。
+- 主要 UI 依赖：`SystemTableCell`。
+- 源码文件行数约：dictData.vue=27，components/DictDataPanel.vue=1042。
+- 仅列影响 UI 的字段：以表格 columns / 表单 schema / 详情描述列表为准（字典 Tag、状态开关、名称/编码主字段）。
 
 ## 6. 空态 / Loading / 错误
 
-- 空态：表格内置空 / 无记录提示。
-- Loading：表格与主按钮；避免整页无意义遮罩。
-- 错误：全局 `$message`；详情无数据不渲染 Descriptions 正文。
+- 空态：AiCrud/NEmpty 默认或页内 content-state。
+- Loading：按钮 `:loading`、表格 loading、局部 `n-spin`；避免整页无意义遮罩。
+- 错误：`$message` / Alert / Empty 重试；只读日志类无编辑提交。
 
 ## 7. 响应式与暗色
 
-- 含 `isNarrow`/`100vw` 的弹层在窄屏近全屏；工具条允许换行。
-- 暗色跟随 CSS 变量；DictTag/Status 用语义色。
+- 含 MasterDetail 时 `≤960px` 上下堆叠；含 `isNarrow`/`100vw` 弹层的页面在窄屏改为近全屏。
+- 颜色使用 `--bg-primary` / `--bg-secondary` / `--text-*` / `--border-light` / `--primary-color`；`.dark` 下由主题变量切换。
+- 横向工具条在窄屏允许换行（多数页 `flex-wrap`）。
 
 ## 8. 跨库复刻清单
 
-- [ ] 保留信息架构与操作链路（含抽屉/详情若有）
-- [ ] 自定义表/Tabs 结构与过滤入口
-- [ ] 空/载/错可恢复；无多余页面白卡
-- [ ] 可换控件库；文案与权限点对照源码
+- [ ] 保留信息架构（主从/Tabs/顶栏上下文）与无额外页面白卡 padding
+- [ ] 保留空态/加载/错误可恢复路径
+- [ ] 系统色走 CSS 变量，暗色可切换
+- [ ] 可替换 Naive 控件为他库，但操作图标与确认链路对齐 DESIGN
+- [ ] 复刻前再读一遍上列源码，核对文案与权限点（`v-hasPermi` / 按钮显隐）

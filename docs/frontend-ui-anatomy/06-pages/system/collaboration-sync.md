@@ -10,66 +10,155 @@
 
 ```text
 .collaboration-sync-page
-└─ AiCrudPage api=`/system/collaboration/sync-logs` modal≈默认
-└─ CollaborationDetailModal（只读详情，默认宽 680）
+└─ AiCrudPage api=/system/collaboration/sync-logs
+└─ 弹层: 同步批次详情
 ```
 
-> 同步批次 AiCrud + 详情弹层。
 
-滚动：表体/抽屉/卡片内部滚动；页面根交给壳，勿重复叠加白卡 padding（本页若自带页头说明除外）。
+
+滚动容器：表体/抽屉正文/自定义 scroll 区在组件内部；页面根通常 `height:100%; overflow:hidden` 或交给壳。
 
 ## 2. 尺寸与样式 Token
 
 | 元素 | 尺寸/色/圆角/边框/字号 | Token 或字面量 |
 |------|------------------------|----------------|
-| 样式尺寸摘录 | 100% | scoped CSS |
-| 详情弹默认宽 | 680；label 132px；pre max-h 320 | CollaborationDetailModal |
-| 密度 | 系统页常用 small；编辑 top label | Naive / AiCrud |
+| 样式字面量（摘录） | 90 },
+  {
+    prop: 'connectionId',
+    label: '连接',
+    width: 180,
+    showOverflowTooltip: true,
+    render: row => connectionLabel(row.connectionId),
+  },
+  {
+    prop: 'syncType',
+    label: '同步类型',
+    width: 100,
+    render: row => h(DictTag, { dictType: 'sys_collab_sync_type', value: row.syncType, size: 'small' }),
+  },
+  {
+    prop: 'triggerSource',
+    label: '触发来源',
+    width: 100,
+    render: row => h(DictTag, { dictType: 'sys_collab_trigger_source', value: row.triggerSource, size: 'small' }),
+  },
+  {
+    prop: 'stage',
+    label: '当前阶段',
+    width: 100,
+    render: row => h(DictTag, { dictType: 'sys_collab_sync_stage', value: row.stage, size: 'small' }),
+  },
+  {
+    prop: 'status',
+    label: '状态',
+    width: 100,
+    render: row => h(DictTag, { dictType: 'sys_collab_sync_status', value: row.status, size: 'small' }),
+  },
+  { prop: 'deptCount', label: '部门', width: 70 },
+  { prop: 'userCount', label: '成员', width: 70 },
+  { prop: 'tagCount', label: '标签', width: 70 },
+  { prop: 'createdCount', label: '新建', width: 70 },
+  { prop: 'updatedCount', label: '更新', width: 70 },
+  { prop: 'inactivatedCount', label: '停用', width: 70 },
+  { prop: 'issueCount', label: '问题单', width: 80 },
+  { prop: 'errorSummary', label: '错误摘要', minWidth: 160, showOverflowTooltip: true },
+  { prop: 'startTime', label: '开始时间', width: 160 },
+  { prop: 'endTime', label: '结束时间', width: 160 },
+  {
+    prop: 'action',
+    label: '操作',
+    width: 140,
+    fixed: 'right',
+    // 运行时表只允许删除已收敛批次，运行中批次由后端拒绝且前端不展示入口
+    actions: [
+      { label: '查看详情', key: 'detail', type: 'primary', onClick: handleViewDetail },
+      { label: '删除', key: 'delete', type: 'error', visible: row => row.status !== 'RUNNING' },
+    ],
+  },
+])
 
-色板优先 `--bg-primary` / `--bg-secondary` / `--text-*` / `--border-light` / `--primary-color`。
+const detailFields = computed(() => [
+  { key: 'id', label: '批次ID' },
+  { key: 'connectionId', label: '连接', render: row => connectionLabel(row.connectionId) },
+  { key: 'syncType', label: '同步类型', dictType: 'sys_collab_sync_type' },
+  { key: 'triggerSource', label: '触发来源', dictType: 'sys_collab_trigger_source' },
+  { key: 'stage', label: '当前阶段', dictType: 'sys_collab_sync_stage' },
+  { key: 'status', label: '状态', dictType: 'sys_collab_sync_status' },
+  { key: 'deptCount', label: '部门数' },
+  { key: 'userCount', label: '成员数' },
+  { key: 'tagCount', label: '标签数' },
+  { key: 'createdCount', label: '新建数' },
+  { key: 'updatedCount', label: '更新数' },
+  { key: 'inactivatedCount', label: '停用数' },
+  { key: 'issueCount', label: '问题单数' },
+  { key: 'createBy', label: '触发人ID' },
+  { key: 'startTime', label: '开始时间' },
+  { key: 'endTime', label: '结束时间' },
+  { key: 'createTime', label: '创建时间' },
+  { key: 'errorCode', label: '错误码', span: 2 },
+  { key: 'errorSummary', label: '错误摘要', span: 2, pre: true },
+])
+
+function handleViewDetail(row) {
+  detailRow.value = row
+  detailVisible.value = true
+}
+
+function connectionLabel(connectionId) {
+  const option = connectionOptions.value.find(item => item.value === connectionId)
+  return option ? option.label : String(connectionId ?? '-')
+}
+</script>
+
+<style scoped>
+.collaboration-sync-page {
+  height: 100% | 页内 CSS |
+| 控件尺寸 | 工具按钮多为 size=small | Naive size |
+
+补充：对照源码 `<style>`；未写死处继承主题与 AiCrud/Naive 默认密度（系统页常用 small）。
 
 ## 3. 状态表
 
 | 状态 | 视觉 | 触发 |
 |------|------|------|
-| 默认 | 主列表/主面板 | 进入路由 |
-| Loading | 表 loading / 按钮 loading | 请求中 |
-| 空 | AiCrud/NEmpty 默认 | 无数据 |
-| 详情 | CollaborationDetailModal | 行查看 |
+| 默认列表/主视图 | AiCrud 或自定义主区可见 | 进入路由 |
+| Loading | 表格/Spin/按钮 loading | 请求中 |
+| 空数据 | 组件内置空态 / n-empty | 无记录 |
+| 弹层打开 | 同步批次详情 | 行操作或工具栏 |
+| 错误 | Alert / Empty 重试 | 接口失败 |
 
 ## 4. 交互步骤
 
-1. 进入 `PAGE.system.collaboration.sync`（组件 `CollaborationSync`），完成首屏加载。
-2. 使用 AiCrud 查询/重置/刷新；行内编辑/删除/详情。
-3. 打开详情弹层或抽屉查看只读信息；Esc/关闭按钮退出。
-4. 同步批次 AiCrud + 详情弹层。
-5. 快捷习惯：搜索 Enter；弹层 Esc（若 mask 允许）。
+1. 进入 `PAGE.system.collaboration.sync`，壳层 `SystemPageLayout` 包裹；组件名 `CollaborationSync`。
+2. 使用 AiCrud 工具栏完成查询/重置/刷新。
+3. 行内操作打开详情或编辑；确认类操作走 dialog/message。
+4. 弹层：同步批次详情；关闭用页脚取消/关闭或遮罩（以 `mask-closable` 为准）。
+5. 无全局页面快捷键时，沿用输入框 Enter 查询、Esc 关弹（Naive 默认）等习惯。
 
 ## 5. 子组件与数据依赖
 
-- UI 依赖：`DictTag`。
-- 源码规模：collaboration/sync.vue≈164 行, collaboration/CollaborationDetailModal.vue≈85 行。
-- AiCrud `api`：`/system/collaboration/sync-logs`；list/detail/add 见 `api-config`。
-- 影响 UI 的字段：名称/编码/状态字典、时间列、行操作；详情 fields 以页内 columns/schema 为准。
+- 主要 UI 依赖：`DictTag`。
+- 源码文件行数约：collaboration/sync.vue=165，collaboration/CollaborationDetailModal.vue=86。
+- AiCrud `api`：`/system/collaboration/sync-logs`；具体 list/detail/add 见源码 `api-config`。
+- 仅列影响 UI 的字段：以表格 columns / 表单 schema / 详情描述列表为准（字典 Tag、状态开关、名称/编码主字段）。
 
 ## 6. 空态 / Loading / 错误
 
-- 空态：表格内置空 / 无记录提示。
-- Loading：表格与主按钮；避免整页无意义遮罩。
-- 错误：全局 `$message`；详情无数据不渲染 Descriptions 正文。
+- 空态：AiCrud/NEmpty 默认或页内 content-state。
+- Loading：按钮 `:loading`、表格 loading、局部 `n-spin`；避免整页无意义遮罩。
+- 错误：`$message` / Alert / Empty 重试；只读日志类无编辑提交。
 
 ## 7. 响应式与暗色
 
-- 含 `isNarrow`/`100vw` 的弹层在窄屏近全屏；工具条允许换行。
-- 暗色跟随 CSS 变量；DictTag/Status 用语义色。
-
-## 协作详情弹层（共用）
-
-`CollaborationDetailModal`：宽默认 680；`maskClosable`；Descriptions bordered small；`dictType`→DictTag；`pre`→`.collab-detail-pre`（max-height 320）。
+- 含 MasterDetail 时 `≤960px` 上下堆叠；含 `isNarrow`/`100vw` 弹层的页面在窄屏改为近全屏。
+- 颜色使用 `--bg-primary` / `--bg-secondary` / `--text-*` / `--border-light` / `--primary-color`；`.dark` 下由主题变量切换。
+- 横向工具条在窄屏允许换行（多数页 `flex-wrap`）。
 
 ## 8. 跨库复刻清单
 
-- [ ] 保留信息架构与操作链路（含抽屉/详情若有）
-- [ ] AiCrud Schema 三件套（search/columns/edit）
-- [ ] 空/载/错可恢复；无多余页面白卡
-- [ ] 可换控件库；文案与权限点对照源码
+- [ ] AiCrud Schema 驱动：search/columns/editSchema 分离
+- [ ] 保留信息架构（主从/Tabs/顶栏上下文）与无额外页面白卡 padding
+- [ ] 保留空态/加载/错误可恢复路径
+- [ ] 系统色走 CSS 变量，暗色可切换
+- [ ] 可替换 Naive 控件为他库，但操作图标与确认链路对齐 DESIGN
+- [ ] 复刻前再读一遍上列源码，核对文案与权限点（`v-hasPermi` / 按钮显隐）
