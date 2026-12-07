@@ -7,7 +7,7 @@
 | PAGE ID | 标题 | 路由 | 模式 | 壳 | 组件 | 交互/布局 | 源码 | 复刻提示 |
 |---------|------|------|------|----|------|-----------|------|----------|
 | `PAGE.system.apiConfig` | API 配置 | `/system/apiConfig` | PATTERN.aicrud-workbench | 用户壳 | DictTag、SystemTableCell、ai-form | 常规壳内页 | `views/system/apiConfig.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 |
-| `PAGE.system.cache` | 缓存管理 | `/system/cache` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/system/cache.vue` | 对照源码信息架构；外框交给壳/SystemPageLayout；换库只换控件。 |
+| `PAGE.system.cache` | 缓存管理 | `/system/cache` | PATTERN.custom | 用户壳 | `ManagedCachePolicies.vue` 包装 | 常规壳内页 | `views/system/cache.vue` | 策略表在 `system/cache/ManagedCachePolicies.vue`。 |
 | `PAGE.system.client` | 客户端 | `/system/client` | PATTERN.aicrud-workbench | 用户壳 | DictTag、SystemTableCell | 常规壳内页 | `views/system/client.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 |
 | `PAGE.system.collaboration.callback_events` | 回调事件 | `/system/collaboration/callback-events` | PATTERN.aicrud-workbench | 用户壳 | DictTag、ai-form | 常规壳内页 | `views/system/collaboration/callback-events.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 |
 | `PAGE.system.collaboration.connections` | 协作连接 | `/system/collaboration/connections` | PATTERN.aicrud-workbench | 用户壳 | AuthImage、DictTag、ai-form | 常规壳内页 | `views/system/collaboration/connections.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 |

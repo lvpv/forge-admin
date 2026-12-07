@@ -52,15 +52,12 @@ MasterDetail：左业务类型，右模板 AiCrud。
 
 LayoutPicker 切换 SHELL；AppearanceThemeEditor 三色预设；亮暗 ToggleTheme；CSS 变量驱动 Chrome。
 
-## 通用检查清单（做完一页勾一次）
+## RECIPE.flow-todo-cards — 待办任务卡
 
-- [ ] 主对象与当前选择一眼可见
-- [ ] 操作贴对象；下拉项有图标
-- [ ] 列信息层级单一
-- [ ] 滚动边界正确（min-height:0）
-- [ ] 亮/暗/窄屏不溢出
-- [ ] 无营销霓虹与假指标
-
+1. 顶区 `WorkspaceSummaryMetrics`（可选）。
+2. `FlowTaskCardList` 展示待办；点击打开 `FlowTaskDetailShell`。
+3. 详情内只读表单 + 流程图查看器 + 审批动作。
+4. 对照：`PAGE.flow.todo`、`PATTERN.task-card-list`。
 
 ## RECIPE.file-browser — 文件库侧栏网格
 

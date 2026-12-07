@@ -57,12 +57,13 @@
 |---------|------|------|------|----|------|-----------|------|----------|
 | `PAGE.iframe` | 内嵌页 | `/iframe` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/iframe/index.vue` | 对照源码信息架构；外框交给壳/SystemPageLayout；换库只换控件。 |
 
-## leave（2）
+## leave（3）
 
 | PAGE ID | 标题 | 路由 | 模式 | 壳 | 组件 | 交互/布局 | 源码 | 复刻提示 |
 |---------|------|------|------|----|------|-----------|------|----------|
-| `PAGE.leave.apply` | 请假申请 | `/leave/apply` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/leave/apply.vue` | 对照源码信息架构；外框交给壳/SystemPageLayout；换库只换控件。 |
-| `PAGE.leave.list` | 请假列表 | `/leave/list` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/leave/list.vue` | 对照源码信息架构；外框交给壳/SystemPageLayout；换库只换控件。 |
+| `PAGE.leave.apply` | 请假申请 | `/leave/apply` | PATTERN.custom | 用户壳 | 表单卡 | 常规壳内页 | `views/leave/apply.vue` | 样例申请单。 |
+| `PAGE.leave.list` | 请假列表 | `/leave/list` | PATTERN.custom | 用户壳 | 卡片+表 | 常规壳内页 | `views/leave/list.vue` | 样例列表。 |
+| `PAGE.leave.approve-form` | 请假审批表单 | （任务表单组件） | PATTERN.custom | 随流程任务 | `LeaveApproveForm.vue` | 嵌入任务详情 | `views/leave/LeaveApproveForm.vue` | BusinessCode 任务表单样例，非独立路由。 |
 
 ## login（2）
 
