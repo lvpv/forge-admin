@@ -2,6 +2,8 @@
 
 系统域由 `App.vue` 自动包 `SystemPageLayout`。左树定右表用 `MasterDetailWorkspace`；纯列表用 `AiCrudPage`。
 
+深稿目录：[system/](./system/)（按页写透结构/样式/交互）。示例：[user.md](./system/user.md)。
+
 ## system（41）
 
 | PAGE ID | 标题 | 路由 | 模式 | 壳 | 组件 | 交互/布局 | 源码 | 复刻提示 |
