@@ -117,3 +117,8 @@
 - `FlowCommentPhraseInput` 支持 @submit 快捷提交，与按钮提交同路径。
 - 详情业务表单与动态表单互斥分支由 `useBusinessManagedForm`/`useDynamicForm` 控制。
 - 行内同意/驳回与批操作共用 `openQuickAction`，保证文案与跳过规则一致。
+
+## 权限与跳过
+
+- 快批对需填表/签名任务跳过，并在 tip 中明示，避免「点了同意却没动」。
+- 详情内完整审批仍可处理被跳过的任务（表单区可写）。

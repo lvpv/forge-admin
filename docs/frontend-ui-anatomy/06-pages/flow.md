@@ -2,7 +2,7 @@
 
 资产卡片见 `PAGE.flow.model`；任务列表见 todo/done/cc/started；设计页见 `DESIGNER.flow`。
 
-**深稿目录**：[flow/](./flow/README.md) · 设计器面板 [../07-designers/flow-designer/](../07-designers/flow-designer/README.md)。
+**深稿目录**：[flow/](./flow/README.md)（均按 [deep-template](../09-catalogs/deep-template.md) 八节写透）· 设计器面板 [../07-designers/flow-designer/](../07-designers/flow-designer/README.md)。
 
 ## flow（16）
 

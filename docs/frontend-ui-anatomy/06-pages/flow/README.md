@@ -1,6 +1,6 @@
 # 流程深稿
 
-模板：[deep-template](../../09-catalogs/deep-template.md)。总表：[../flow.md](../flow.md)。设计器面板：[../../07-designers/flow-designer/](../../07-designers/flow-designer/)。
+模板：[deep-template](../../09-catalogs/deep-template.md)（八节；目标通常 ≥120 行）。总表：[../flow.md](../flow.md)。设计器面板：[../../07-designers/flow-designer/](../../07-designers/flow-designer/)。
 
 | 深稿 | PAGE ID |
 |------|---------|

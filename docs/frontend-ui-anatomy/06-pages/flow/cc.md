@@ -111,3 +111,12 @@
 - `show-time=false`，时间改在 user 槽 `ccTime` 展示。
 - `status===1` 时 pill 可走 `flow_cc_status`（撤回态），否则走阅读态。
 - 详情 header 的侧别 meta 随 tab 切换「抄送给我的/我发送的」。
+
+## 与任务卡页对照
+
+| 点 | 抄送 |
+|----|------|
+| 外壳 | `.cc-workspace` + CardList `embedded` |
+| 详情 | 专用 modal，非 FlowTaskDetailShell |
+| 双视角 | received / sent |
+| 未读 | badge + unread-key + 批已读 |

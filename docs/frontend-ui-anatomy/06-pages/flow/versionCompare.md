@@ -115,3 +115,13 @@ diff UI 字段：`addedNodes/modifiedNodes/deletedNodes/addedFlows/modifiedFlows
 - 关闭只 emit，不在子组件内路由跳转。
 - 预选逻辑在 options 加载成功后一次性写入，避免覆盖用户已选。
 - 对比按钮在选器下方而非 footer，强调「先选后比」线性流。
+
+## 挂载契约
+
+```text
+version.vue
+  showCompare=true
+  └─ <VersionCompare :model-id @close="showCompare=false" />
+```
+
+卸载即丢 diffResult；再次打开重新预选最新两版本。

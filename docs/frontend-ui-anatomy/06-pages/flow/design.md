@@ -115,3 +115,8 @@
 - `designerRenderKey` 用于强制重挂载设计器（导入/切换模型后）。
 - settings 左树 `getSettingsBadge` 驱动完整度色点，空则不占位。
 - 业务属性壳 `v-show` 而非 v-if，减少选中切换时面板闪烁（以实现为准）。
+
+## 模式切换记忆
+
+- 工具栏 `mode` 与 `workspaceMode` 同步；切设置不销毁设计器实例（v-if 在 center-area 级）。
+- 设置树当前项 `rightActiveTab`；从设计回设置应恢复上次面板（composable 状态）。
