@@ -3,7 +3,9 @@
 **ID**: `DESIGNER.flow`  
 **源码**: `components/flow-designer/`（`DingFlowDesigner.vue`、`canvas/`、`nodes/`、`panel/`、`shelf/`、`viewer/`）  
 **入口页**: `views/flow/design.vue`（可切 BPMN `FlowModeler`）  
-**依据**: DESIGN §11
+**依据**: DESIGN §11  
+
+**写透分册**：[flow-designer/](./flow-designer/README.md) — [画布](./flow-designer/canvas.md) · [节点](./flow-designer/nodes.md) · [节点架](./flow-designer/shelf.md) · [面板索引](./flow-designer/panels.md)
 
 ## 结构
 
@@ -45,6 +47,7 @@
 - 左导航紧凑单行；状态进 meta
 - 字段限宽左对齐
 - 面板模块：审批人/多人/权限/表单权限/条件/抄送/逾期/监听/脚本/服务/子过程/打印策略/合并审批 Modal 等
+- 每个面板文件用途见 [panels.md](./flow-designer/panels.md)（含 `NodeConfigDrawer`、`ApproverConfig`、`ConditionConfig` 等深稿）
 
 ## 跨库复刻
 

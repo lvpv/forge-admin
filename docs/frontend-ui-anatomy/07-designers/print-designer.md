@@ -2,7 +2,9 @@
 
 **ID**: `DESIGNER.print`  
 **源码**: `components/print/`  
-**页**: `views/print/designer.vue`、`preview.vue`、`index.vue`（PrintCenterWorkspace）
+**页**: `views/print/designer.vue`、`preview.vue`、`index.vue`（PrintCenterWorkspace）  
+
+**写透分册**：[print-designer/](./print-designer/README.md) — [壳](./print-designer/shell.md) · [画布](./print-designer/canvas.md) · [属性面板](./print-designer/panels.md)
 
 ## 模块
 
@@ -37,3 +39,5 @@
 ## 跨库复刻
 
 先定页面分页与元素协议，再做可视化；业务模块通过 PrintBusinessDataProvider SPI 供数（后端侧约定，前端按钮 `BusinessPrintButton`）。
+
+右侧 `PaperPanel` / `TextPanel` / `BindingPanel` / `Table*` 等逐文件说明见 [print-designer/panels.md](./print-designer/panels.md)。
