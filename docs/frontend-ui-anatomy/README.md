@@ -12,7 +12,7 @@
 ## 阅读路径
 
 ```text
-主题 Token → 壳层布局 → 页面模式 → 组件配方 → 具体页面 → 拼装菜谱
+主题 Token → 壳层布局 → 页面模式 → 组件配方 → 具体页面/深稿 → 设计器面板 → 拼装菜谱
 ```
 
 | 顺序 | 分卷 | 说明 |
@@ -23,13 +23,25 @@
 | 3 | [页面模式](./03-page-patterns/pattern-index.md) | MasterDetail、AiCrud、卡片网格… |
 | 4 | [组件](./04-components/index.md) · [深稿 deep/](./04-components/deep/master-detail-workspace.md) | 工作台、表单表、选择器、模板；公共/表单写透 |
 | 5 | [交互](./05-interactions/toolbar-and-ops.md) | 工具栏、加载空态、动效、响应式 |
-| 6 | [页面索引](./06-pages/index.md) | 按域检索约 143 个可路由页 |
-| 7 | [低代码](./07-designers/lowcode-builder.md) · [表单](./07-designers/form-designer.md) · [审批流](./07-designers/flow-designer.md) · [打印](./07-designers/print-designer.md) · [业务过程](./07-designers/business-process-designer.md) | 设计器解剖（含 DESIGN §11） |
+| 6 | [页面索引](./06-pages/index.md) | 按域检索约 143 个可路由页；写透见下表 |
+| 7 | [低代码](./07-designers/lowcode-builder.md) · [表单](./07-designers/form-designer.md) · [审批流](./07-designers/flow-designer.md) · [打印](./07-designers/print-designer.md) · [业务过程](./07-designers/business-process-designer.md) | 设计器解剖（含 DESIGN §11）；面板级深稿在子目录 |
 | 8 | [菜谱索引](./08-recipes/index.md) · [cookbook](./08-recipes/cookbook.md) | 高频拼装场景 |
 | 9 | [布局总表](./09-catalogs/layout-taxonomy.md) · [交互](./09-catalogs/interaction-taxonomy.md) · [样式](./09-catalogs/style-taxonomy.md) · [深稿模板](./09-catalogs/deep-template.md) | 布局/交互/样式量化 + 写透章节约定 |
 
 组件深稿入口见 [04-components/index](./04-components/index.md)「深稿」列（MasterDetail、PremiumTree、AiCrud、IconSelector、Flow 任务等）。
 
+### 页面与设计器写透深稿
+
+按 [deep-template](./09-catalogs/deep-template.md) 展开（信息架构 / Token / 状态 / 交互 / 复刻清单）：
+
+| 域 | 目录 |
+|----|------|
+| 应用中心各路由页 | [06-pages/app-center/](./06-pages/app-center/README.md) |
+| 流程各路由页 | [06-pages/flow/](./06-pages/flow/README.md) |
+| 登录·首页·打印·工作台·消息·数据 | [06-pages/misc-detail/](./06-pages/misc-detail/README.md) |
+| 流程设计器画布/节点/面板 | [07-designers/flow-designer/](./07-designers/flow-designer/README.md) |
+| 打印设计器壳/画布/面板 | [07-designers/print-designer/](./07-designers/print-designer/README.md) |
+| 低代码构建器与挂件属性 | [07-designers/lowcode-builder/](./07-designers/lowcode-builder/README.md) |
 ## 配方 ID 约定
 
 | 前缀 | 含义 | 示例 |

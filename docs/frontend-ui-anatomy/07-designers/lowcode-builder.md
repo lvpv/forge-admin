@@ -2,7 +2,9 @@
 
 **ID**: `DESIGNER.lowcode`  
 **源码**: `components/lowcode-builder/`（designer-core、page、domain、model、preview、publish、shared）  
-**相关页**: app-center runtime/object-designer、ai/lowcode-builder（遗留）
+**相关页**: app-center runtime/object-designer、ai/lowcode-builder（遗留）  
+
+**写透分册**：[lowcode-builder/](./lowcode-builder/README.md) — [页面构建](./lowcode-builder/page-builder.md) · [域](./lowcode-builder/domain.md) · [模型](./lowcode-builder/model.md) · [核心面板](./lowcode-builder/core-panels.md) · [发布预览](./lowcode-builder/publish-preview.md) · [挂件属性](./lowcode-builder/block-panels.md)
 
 ## 结构
 
@@ -44,3 +46,5 @@
 ## 跨库复刻
 
 「对象模型 → 表单/列表 schema → 运行时渲染」三段；设计器 UI 可换，协议优先对齐。
+
+挂件级 `*PropertyPanel` / `FieldConfigDrawer` 见 [block-panels.md](./lowcode-builder/block-panels.md)。
