@@ -124,6 +124,8 @@ forge/db/community-export/
 !/docs/superpowers/**
 !/docs/vendor/
 !/docs/vendor/**
+!/docs/frontend-ui-anatomy/
+!/docs/frontend-ui-anatomy/**
 /var/
 /.tmp/
 /.tmp-test/
