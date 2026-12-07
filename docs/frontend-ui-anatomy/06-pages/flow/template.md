@@ -117,3 +117,4 @@ Teleport 弹层：
 - 表单类型字典键为 `flow_process_form_type`（不是 `flow_form_type`）。
 - 创建流程弹不校验 Key 格式，空 Key 交后端生成。
 - `DingFlowDesigner` 与满页设计共用组件，但无 AI/发布工具条。
+- 弹内 `NTreeSelect` 未直接用于编辑分类（编辑用扁平 select options），搜索才用树。

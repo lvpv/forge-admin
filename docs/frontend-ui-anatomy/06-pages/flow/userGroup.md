@@ -115,3 +115,6 @@
 - 删除走 AiCrud，不在本页自定义 dialog。
 - 编码 `labelTip` 同时说明自动生成与保存后不可改，编辑态直接隐藏字段。
 - 状态默认 1；`beforeSubmit` 空值回落 1。
+- 行操作「成员」排在编辑/删除前，强调组的核心动作是维护人。
+- `UserSelectModal` `user-status=1` 过滤停用账号。
+- AiCrud `api` 与 `api-config` 同时声明，详情/删路径走 config。

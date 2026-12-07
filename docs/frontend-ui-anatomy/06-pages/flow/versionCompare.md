@@ -111,3 +111,7 @@ diff UI 字段：`addedNodes/modifiedNodes/deletedNodes/addedFlows/modifiedFlows
 - `isEmptyDiff` 计算六数组，新增类型时必须同步扩展。
 - Modal title 固定「版本对比」，不显示模型名（模型上下文在父级）。
 - 选择器无 filterable，版本量大时依赖默认预选与短列表。
+- 与 `version.md` 深稿互链：父负责挂载，子负责 diff UI。
+- 关闭只 emit，不在子组件内路由跳转。
+- 预选逻辑在 options 加载成功后一次性写入，避免覆盖用户已选。
+- 对比按钮在选器下方而非 footer，强调「先选后比」线性流。

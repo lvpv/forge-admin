@@ -113,9 +113,11 @@
 - [mobile](./mobile.md)
 
 复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+## 与入口列表页的边界
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+| 页面 | 职责 |
+|------|------|
+| 应用中心 / 套件 / 集成 / 移动 | CRUD 访问入口资产 |
+| 本页 app-entry | 仅解析 `openInfo` 并打开 |
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
-
-> DESIGN：页面根不叠白卡/大 padding；可滚动 flex 子项须 `min-height:0`。
+路由常见形态：`/app-center/app/:appId`。不要在本页加列表或向导；向导属于各资产中心的 `AppEditorDrawer`。

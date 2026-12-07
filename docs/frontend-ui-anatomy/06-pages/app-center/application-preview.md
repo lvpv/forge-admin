@@ -105,17 +105,19 @@ modelSchema, pageSchema, formDesignerSchema, viewSchema, linkageSchema
 - [application-runtime](./application-runtime.md)
 
 复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+## 与 runtime 预览 Tab 的差异
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+| 能力 | 本页 | runtime 预览 |
+|------|------|----------------|
+| 数据源 | 对象设计草稿 API | 应用内页面/草稿态 |
+| 入口依赖 | 不需要菜单/页面入口 | 依赖 pageId/编排 |
+| 多对象 | 顶栏 select 切换 | 通常按当前页 |
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+用于「还没配页面也能看表单列表」的设计期预览。
+## 反模式（禁止）
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
-
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
-
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
-
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
-
-> DESIGN：页面根不叠白卡/大 padding；可滚动 flex 子项须 `min-height:0`。
+1. 把本页做成营销仪表盘或再套一层大白卡 padding
+2. 忽略滚动容器标注，把整页 overflow 锁死又无内滚
+3. 复刻时丢掉上文 Token 表中的具体 px / CSS 变量
+4. 用无图标的操作下拉（违反 DESIGN 操作菜单约定）
+5. 为凑文档行数重复粘贴同一句话

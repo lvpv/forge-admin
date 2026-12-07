@@ -102,3 +102,11 @@
 - [ ] Print scene=`FLOW_DONE` 与发起/待办区分
 - [ ] 流程图放 collapse，默认不抢首屏
 - [ ] 可替换：Viewer；不可丢：与待办信息架构对齐但操作收敛
+### 实现备注
+- `source=flowDone` 传给 ReadonlyForm，避免与待办可写态串数据。
+- 完成时间用 `completeTime`，列表 user 槽与待办 `createTime` 刻意不同。
+- 无批选：不要复用 todo 的 selectedKeys 状态机。
+- 状态图标 `getStatusIcon` 同步给 shell 头，保证列表 pill 与详情头一致。
+- 详情 `record-title=审批记录` 与待办一致，降低壳切换成本。
+- collapse 默认收起流程图，优先展示意见/签名/表单。
+- 打印组件放 shell `#toolbar`，不放操作条底部。

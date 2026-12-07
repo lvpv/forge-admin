@@ -111,11 +111,13 @@
 - [trigger](./trigger.md)
 
 复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+## 与应用工作台的往返
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+从 `application.[code]` / runtime 过程面板打开时通常携带：
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+```text
+query.applicationCode
+query.returnTo = 来源 fullPath
+```
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
-
-> DESIGN：页面根不叠白卡/大 padding；可滚动 flex 子项须 `min-height:0`。
+返回优先 `returnTo`（仅站内路径），避免丢 section。嵌入模式由父级 `v-if` 控制生命周期，不走路由返回。

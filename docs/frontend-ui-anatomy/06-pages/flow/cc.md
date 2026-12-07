@@ -103,3 +103,11 @@
 - [ ] 收件已读批处理；发件撤回
 - [ ] CardList `embedded` + `unread-key`
 - [ ] 可替换：控件；不可丢：双视角列标题切换
+### 实现备注
+- `embedded` 让 CardList 去掉自身外卡，改由 `.cc-workspace` 统一描边。
+- 未读 badge 上限 `99+`，与站内信习惯一致。
+- 发件 tab `selectable=false` 隐含（仅 received 为 true）。
+- 详情不用 FlowTaskDetailShell，避免露出同意/驳回操作条。
+- `show-time=false`，时间改在 user 槽 `ccTime` 展示。
+- `status===1` 时 pill 可走 `flow_cc_status`（撤回态），否则走阅读态。
+- 详情 header 的侧别 meta 随 tab 切换「抄送给我的/我发送的」。

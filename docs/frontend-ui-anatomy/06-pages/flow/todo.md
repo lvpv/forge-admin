@@ -112,3 +112,8 @@
 - [ ] 签收入口仅未指派；紧急计数 hint
 - [ ] 驳回目标节点选择与意见短语 scene 对齐
 - [ ] 可替换：控件库；不可丢：RECIPE.flow-todo-cards 信息架构
+### 实现备注
+- 快批 `mask-closable`/`close-on-esc` 在 loading 时关闭，防误关丢意见。
+- `FlowCommentPhraseInput` 支持 @submit 快捷提交，与按钮提交同路径。
+- 详情业务表单与动态表单互斥分支由 `useBusinessManagedForm`/`useDynamicForm` 控制。
+- 行内同意/驳回与批操作共用 `openQuickAction`，保证文案与跳过规则一致。

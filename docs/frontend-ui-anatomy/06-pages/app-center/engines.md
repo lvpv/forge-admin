@@ -117,5 +117,10 @@ resolveEngineEntry = item.entry || first(canOpen binding).entryUrl
 - [index](./index.md)
 
 复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+## 非目标
 
-> DESIGN：页面根不叠白卡/大 padding；可滚动 flex 子项须 `min-height:0`。
+- 不在本页内嵌流程/消息配置器
+- 不做「即将上线」占位英雄区
+- 不引入多色营销图标体系（一级导航语义双色除外，本页用 ionicons 单色盒）
+
+卡上 meta 使用 `--bg-tertiary` 中性芯片，覆盖 shared-center 默认绿芯片。

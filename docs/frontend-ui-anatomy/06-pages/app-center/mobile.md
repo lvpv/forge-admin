@@ -110,11 +110,12 @@ UI 字段：`runtimeOpenMode` / `options.runtimeOpenMode` / `options.adminMenu.s
 - [app-entry](./app-entry.md)
 
 复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+## shared-center 共用约束
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+与集成中心共同依赖 `shared-center.css`：
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+- `.center-shell` pad 20 / ≤520→12
+- header 表面 r8 pad 16；h1 24；说明 13
+- 摘要卡与 entry-panel 边框表面，禁止第三套营销皮肤
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
-
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+分页 `page-sizes=[6,12,24]`，改 size 必须回第 1 页。

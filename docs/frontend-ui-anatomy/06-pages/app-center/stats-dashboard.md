@@ -116,5 +116,12 @@ API：`businessAppList` / `businessObjectList` / `businessObjectFields` / `busin
 - [engines](./engines.md)
 
 复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+## BusinessMetricPanel 契约
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+| metricType | UI |
+|------------|-----|
+| COUNT / SUM | metric-cards 大数字 |
+| GROUP | n-data-table 分组/数量 |
+| TREND | trend-row 条形 |
+
+父页负责选应用与 period；子面板纯展示。字段加载失败时仍请求默认指标，不打断工具栏。

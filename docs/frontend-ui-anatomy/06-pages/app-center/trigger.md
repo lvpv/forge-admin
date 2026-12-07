@@ -113,9 +113,12 @@ Modal 宽 680；`label-placement=left` `label-width=100`。场景模板 `applySc
 - [business-process](./business-process.md)
 
 复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+## 产品迁移说明
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+新配置入口：应用运行态 / 工作台「业务流程」画布。本页保留：
 
-- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+1. 历史触发器只读浏览与筛选
+2. 引擎中心「触发器配置」旧链兼容
+3. embedded 只读挂载（若宿主仍引用）
 
-> DESIGN：页面根不叠白卡/大 padding；可滚动 flex 子项须 `min-height:0`。
+复刻他库时若无历史包袱，可只做跳转页 + alert，不必重做 680 编辑弹。

@@ -117,3 +117,4 @@ UI 字段：`version/versionName/versionTag/changeDescription/publishBy/publishT
 - 「更多」删除项颜色 `#d03050`，与分类页 error 变量写法略有差异，复刻可统一。
 - 工具栏「清理历史」与结果 alert 同居一弹，便于一次操作看扫描统计。
 - 详情 Descriptions `label-placement=left`、`bordered`、`column=2`。
+- 行「更多→版本对比」与工具栏入口相同，不预选行内版本对（对比弹自行预选最新俩）。

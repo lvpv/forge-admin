@@ -114,3 +114,7 @@
 - KPI 超时卡用 `button.kpi-card`，其余为 `article`，复刻时保留可点击语义。
 - 分析/统计视图通过 `monitor-charts.is-analysis|is-stats` 拉高，不只是隐藏表。
 - 行操作 class 前缀 `monitor-row-`，避免与待办 `task-row-` 样式串扰。
+- 错误堆栈 `NCode` `max-height:300px; overflow:auto`，防长栈撑破弹层。
+- 确认重试弹宽 450，低于详情 800，降低误触面积。
+- 流程图弹 `width:90%; max-width:1200px`，与版本详情图 460 高策略不同。
+- header 文案与 KPI 数字来自同一 statistics 载荷，降级时数字可能为占位。

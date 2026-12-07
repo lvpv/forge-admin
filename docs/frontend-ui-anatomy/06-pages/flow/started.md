@@ -102,3 +102,11 @@
 - [ ] Print scene 与 done/todo 区分；busy 禁用打印
 - [ ] 加签记录与字典状态展示
 - [ ] 可替换：选人；不可丢：canReassign 条件区
+### 实现备注
+- `pendingCount` 只做提示，不进入多选批处理。
+- 改派区文案明确「发起人可改派」，与待办转办权限不同。
+- Print 在 withdraw/sign loading 时 disabled，防并发。
+- 节点展示 `getTaskDisplayName(row, '已结束')` 兜底。
+- subtitle 无任务名时用「流程已结束」，避免空副标题。
+- 加签/减签按钮与改派并置，权限均受 `canReassign` 区控制。
+- started.css 与 todo.css 分离，避免抄送/已办误引入快批样式。
