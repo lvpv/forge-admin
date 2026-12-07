@@ -109,3 +109,19 @@
 - `formDesignerMode` 时整棵常规 header 不渲染，由表单设计器自带顶栏
 
 跨页约定：发布页/设置页「页面管理」Tab 回到本壳；`draft/edit` query 由发布返回逻辑回注。
+## 验收检查点
+
+- [ ] Skeleton 与 ready 同槽不闪
+- [ ] 五 Tab 可切且 active 底线
+- [ ] edit=1 设计子 Tab
+- [ ] formDesignerMode 藏 header
+- [ ] 脏离开有确认
+- [ ] 预览/发布钮高 28 样式区分
+## 相关深稿
+
+- [application-publish](./application-publish.md)
+- [application-settings](./application-settings.md)
+- [business-process](./business-process.md)
+- [index](./index.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。

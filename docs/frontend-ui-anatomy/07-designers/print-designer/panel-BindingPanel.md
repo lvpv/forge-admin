@@ -1,29 +1,71 @@
 # BindingPanel
 
 **ID**: `DESIGNER.print.panel.BindingPanel`
-**源码**: forge-admin-ui/src/components/print/designer/panels/BindingPanel.vue
-**模式/壳**: DESIGNER.print · 右栏
+**源码**: `panels/BindingPanel.vue`；`PrintFieldPicker.vue`
+**模式/壳**: DESIGNER.print · 右栏属性
 
 ## 1. 信息架构与结构树
-数据绑定字段
+
+```text
+BindingPanel（target.binding 存在）
+├─ 头：绑定字段 + tip（子表勿绑单文本）
+├─ 内容来源：CONSTANT | FIELD | EXPRESSION | SYSTEM
+├─ FIELD → PrintFieldPicker + 摘要
+├─ CONSTANT → 文本/HTML 或图片 FileUpload
+├─ EXPRESSION → 表达式 Input
+└─ SYSTEM → path 如 system.generatedAt
+```
 
 ## 2. 尺寸与样式 Token
-表单项密度跟随设计器；Tab 切换不因 style patch 重置（仅选中 identity 变时重置）。
 
-## 3. 状态表
-无选中时部分 Tab 隐藏；只读 canManage=false。
+| 元素 | 尺寸/色/圆角/边框/字号 |
+|------|------------------------|
+| binding-card | 分组卡片 |
+| tip | 11–12px muted |
 
-## 4. 交互步骤
-选元素→改属性即时入 store history。
+## 3. 字段 / 控件表
 
-## 5. 子组件与数据依赖
-usePrintDesignerStore.activeElement / activeSurface。
+| Label | 控件 | 默认 / 校验 | 显隐条件 |
+|-------|------|-------------|----------|
+| 内容来源 | NSelect | 切源时重置 value/path/expression | 有 binding |
+| 绑定字段 | PrintFieldPicker | 主表/流程字段 | source=FIELD |
+| 固定内容 | Input/Upload | HTML 默认 div；图为 fileId | CONSTANT |
+| 表达式 | Input | 示例 MONEY(main.amount) | EXPRESSION |
 
-## 6. 空态 / Loading / 错误
-无选中显示纸张或占位。
+## 4. 状态表
 
-## 7. 响应式与暗色
-右栏可关。
+| 状态 | 视觉 | 触发 |
+|------|------|------|
+| 无 FIELD 目录 | store.error 提示用明细表 | catalog 空 |
+| IMAGE CONSTANT | FileUpload | type |
+| 静态表 | PropertyTabs 不挂 Binding | !isStaticTable |
 
-## 8. 跨库复刻清单
-- [ ] 与元素 type 显隐正确
+## 5. 交互步骤
+
+1. 切换来源调用 source() 写默认。
+2. 字段点选即时 patch binding。
+
+## 6. 子组件与数据依赖
+
+store.catalog；describeFieldPath。
+
+## 7. 空态 / Loading / 错误
+
+无 binding：整面板 v-if 隐藏。
+
+## 8. 响应式与暗色
+
+右栏可关；表单项 `size=small`；暗色用 `--text-*` / `--border-light`；ColorPicker 值文字常隐藏（CSS）。
+
+## 9. 跨库复刻清单
+
+- [ ] 按元素 type / surface.kind 显隐
+- [ ] 改属性即时入 print store history
+- [ ] 无选中不误展示元素专属项
+
+## 与 store / history
+
+- 使用 `usePrintDesignerStore`（Pinia）。
+- 属性修改多走 `store.patchSelected` / `patchSurface` / `execute(doc=>…)`，**即时写入并进 history**（与流程抽屉 draft 不同）。
+- `canManage=false` 时控件禁用或隐藏写入口。
+- 无选中：部分 Tab 退回纸张/区块几何或占位 tip。

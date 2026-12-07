@@ -111,3 +111,11 @@
 | navigation-side / collapsed | 顶栏两列 | 持久侧栏可折 |
 
 主区注释要求：白底、系统页仅 8px padding，禁止灰底大留白套卡。水印 `pointer-events:none`。
+## 验收检查点
+
+- [ ] Skeleton → 壳无闪白
+- [ ] 侧栏独滚、主区 overflow hidden
+- [ ] workbench 顶栏主题色
+- [ ] 系统页仅 8px pad
+- [ ] 折叠/抽屉 chrome 正常
+- [ ] 水印不挡点击

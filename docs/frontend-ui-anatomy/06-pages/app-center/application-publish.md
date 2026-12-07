@@ -104,3 +104,18 @@ API：`businessApplicationDetailByCode`、`updateBusinessApplicationStatus`。
 | 其它 | 页面管理 | {} |
 
 `openPcRuntime` 使用 `portalSlug || applicationCode` 打开 `ApplicationPortal`，与列表「运行」一致。
+## 验收检查点
+
+- [ ] 默认段为发布历史
+- [ ] status≠1 不可立即发布
+- [ ] 启停刷新 StatusCard
+- [ ] 从设计返回保留 edit/draft
+- [ ] 电脑端运行新开 portal slug
+- [ ] 左 nav sticky active 高亮
+## 相关深稿
+
+- [application-settings](./application-settings.md)
+- [application-runtime](./application-runtime.md)
+- [application-portal](./application-portal.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。

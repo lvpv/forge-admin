@@ -1,17 +1,39 @@
-# 打印属性面板
+# 打印属性面板索引
 
-**ID**: `DESIGNER.print.panels`  
+**ID**: `DESIGNER.print.panels`
 **源码**: `components/print/designer/panels/`
 
-| 面板 | 说明 | 深稿 |
-|------|------|------|
-| `PropertyTabsPanel` | 属性 Tab 容器：basic / text / table / binding… 随选中类型显隐 | [panel-PropertyTabsPanel](./panel-PropertyTabsPanel.md) |
-| `PaperPanel` | 纸张尺寸、页边距、方向 | [panel-PaperPanel](./panel-PaperPanel.md) |
-| `ElementGeometryPanel` | 位置宽高旋转等几何 | [panel-ElementGeometryPanel](./panel-ElementGeometryPanel.md) |
-| `ElementOptionsPanel` | 元素级选项（边框/显隐等） | [panel-ElementOptionsPanel](./panel-ElementOptionsPanel.md) |
-| `TextPanel` | 文本样式与内容 | [panel-TextPanel](./panel-TextPanel.md) |
-| `BindingPanel` | 数据绑定字段 | [panel-BindingPanel](./panel-BindingPanel.md) |
-| `TablePanel` | 数据表列/样式 | [panel-TablePanel](./panel-TablePanel.md) |
-| `TableBandsPanel` | 表头表体表尾 bands | [panel-TableBandsPanel](./panel-TableBandsPanel.md) |
-| `StaticTablePanel` | 静态表结构 | [panel-StaticTablePanel](./panel-StaticTablePanel.md) |
-| `DescriptionsPanel` | 描述列表布局 | [panel-DescriptionsPanel](./panel-DescriptionsPanel.md) |
+## 结构
+
+```text
+右栏
+├─ （无选中偏纸张）PaperPanel
+└─ PropertyTabsPanel
+   ├─ 基础：按 type 组合 Table/Static/Descriptions/Binding + Geometry
+   ├─ 样式 / 边框：TextPanel
+   └─ 高级：ElementOptions
+```
+
+## 面板深稿
+
+| 文件 | 用途 |
+|------|------|
+| [PropertyTabsPanel](./panel-PropertyTabsPanel.md) | Tab 调度与重置策略 |
+| [PaperPanel](./panel-PaperPanel.md) | 纸张/水印/底图/拼版 |
+| [ElementGeometryPanel](./panel-ElementGeometryPanel.md) | 几何与多选对齐 |
+| [TextPanel](./panel-TextPanel.md) | 字体样式与边框 |
+| [BindingPanel](./panel-BindingPanel.md) | 内容绑定 |
+| [ElementOptionsPanel](./panel-ElementOptionsPanel.md) | 锁定旋转镜像类型项 |
+| [DescriptionsPanel](./panel-DescriptionsPanel.md) | 描述列表 |
+| [TablePanel](./panel-TablePanel.md) | 明细表 |
+| [StaticTablePanel](./panel-StaticTablePanel.md) | 静态表 |
+| [TableBandsPanel](./panel-TableBandsPanel.md) | 表头页脚 bands |
+
+## 交互要点
+
+- **即时入 store history**（无「面板保存」按钮）。
+- 显隐看 `activeElement.type` / `activeSurface.kind` / `canManage`。
+
+## 跨库复刻
+
+先 Paper + Geometry + Text + Binding，再表与描述列表。

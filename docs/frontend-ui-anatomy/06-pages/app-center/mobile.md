@@ -95,3 +95,26 @@ UI 字段：`runtimeOpenMode` / `options.runtimeOpenMode` / `options.adminMenu.s
 摘要「列表/填报」读取顺序：`app.runtimeOpenMode` → `JSON.parse(options).runtimeOpenMode` → 默认 `LIST`。菜单同步：`options.adminMenu.syncEnabled` 或 `adminMenuSyncEnabled`。
 
 入口模式选项固定：`H5` 移动端页面、`ROUTE` 系统已有页面、`EXTERNAL` 外部链接。打开时 H5 与 EXTERNAL 一律新窗，避免嵌在管理壳内。
+## 验收检查点
+
+- [ ] 四摘要卡数字与列表语义一致
+- [ ] entryMode 变更触发服务端重查
+- [ ] 新建默认 MOBILE + H5
+- [ ] H5/EXTERNAL 新窗；ROUTE 站内跳转
+- [ ] 删除确认文案含应用名
+- [ ] ≤620 单列且 select 满宽
+- [ ] 与 integration 视觉同构、文案不串
+## 相关深稿
+
+- [integration](./integration.md)
+- [app-entry](./app-entry.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。

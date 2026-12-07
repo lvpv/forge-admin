@@ -102,3 +102,19 @@ API：`businessAppList` / `businessObjectList` / `businessObjectFields` / `busin
 | amount | expectedAmount/amount/totalAmount/contractAmount | 金额/费用/价格 |
 
 `BusinessMetricPanel` 金额 `unit==='分'` 时按分转元显示 CNY。趋势条最小宽度 2%，避免 0 值不可见。
+## 验收检查点
+
+- [ ] 无选中 empty；有选中出 MetricPanel
+- [ ] 周期切换重载
+- [ ] suiteCode 返回套件详情
+- [ ] 金额分转元格式
+- [ ] 趋势条非空最小 2% 宽
+- [ ] 刷新在未选中时 disabled
+## 相关深稿
+
+- [suite](./suite.md)
+- [engines](./engines.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。

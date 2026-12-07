@@ -96,3 +96,26 @@
 | !canOpen | warning + 后端 message |
 
 `buildContextQuery` 仅在目标缺省时补 `appId/menuKey/menuResourceId/title/runtimeOpenMode`，避免覆盖业务自带 query。
+## 验收检查点
+
+- [ ] 缺 appId 显示 warning Result，不白屏
+- [ ] EXTERNAL 无地址 → Empty，控制台无 error toast
+- [ ] 相对路径 iframe 可滚动，min-height 生效
+- [ ] 绝对 URL 不自动 window.open
+- [ ] IFRAME 类型跳转 `/iframe` 且带 title/menuKey
+- [ ] API 类型不误进集成中心
+- [ ] 「返回应用中心」可达
+## 相关深稿
+
+- [index](./index.md)
+- [application-portal](./application-portal.md)
+- [integration](./integration.md)
+- [mobile](./mobile.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+> DESIGN：页面根不叠白卡/大 padding；可滚动 flex 子项须 `min-height:0`。

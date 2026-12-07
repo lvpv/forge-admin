@@ -102,3 +102,19 @@ API：`businessApplicationDetailByCode`、`updateBusinessApplication`、`saveBus
 2. `saveBusinessApplicationPortalConfig`：portalSlug + `syncPortalShellNavigationFields(stripApplicationFields(model))`
 
 `stripApplicationFields` 删除 id/applicationName/applicationCode/portalSlug/icon/description/status，避免门户配置污染应用主键字段。成功文案明确「重新发布后正式门户生效」。
+## 验收检查点
+
+- [ ] sticky 顶栏 + Tabs 不挡内容
+- [ ] section query 深链可恢复
+- [ ] 空名称保存拦截并切 basic
+- [ ] slug 冲突切 access
+- [ ] 保存成功提示含「重新发布」
+- [ ] ≤768 nav 横滚
+- [ ] fixed 壳覆盖 body overflow
+## 相关深稿
+
+- [application-publish](./application-publish.md)
+- [application-runtime](./application-runtime.md)
+- [application-portal](./application-portal.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。

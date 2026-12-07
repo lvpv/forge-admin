@@ -109,3 +109,17 @@ UI 字段：`objectName/description/status/objectCode/modelCode`；runtime：`ca
 - 导入模板 / 导入 / 导出 → 受 `canUseImportExport` 与 loading 门控
 
 开发者 Tab 只读展示 objectCode / modelCode / configKey / routePath。
+## 验收检查点
+
+- [ ] 四步交付路径状态色正确
+- [ ] 就绪度滚动定位
+- [ ] 运行条门控 canOpen/importExport
+- [ ] 设计器嵌入可关回详情
+- [ ] 高级 Tab 权限门控
+- [ ] 返回业务域带 suiteCode
+## 相关深稿
+
+- [object-designer](./object-designer.md)
+- [suite](./suite.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。

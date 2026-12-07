@@ -109,3 +109,18 @@ designerOwnedSectionMeta:
 ```
 
 `openApplicationRuntime`：无 `homePageId` 且有启用入口 → `buildEntryOpenUrl` 新窗；皆无 → warning「先配置访问入口或设计页面」。`?create=database` 进入对象面板 DB 导入模式，打开后 `clearCreateHint` 去掉 query。
+## 验收检查点
+
+- [ ] 侧栏 204 + 内容独滚
+- [ ] automation/enhancements 出引导卡
+- [ ] 发布 token 进入 releases
+- [ ] 无首页优先开入口
+- [ ] KeepAlive 切回保留面板
+- [ ] ≤860 单列 nav 网格
+## 相关深稿
+
+- [application-runtime](./application-runtime.md)
+- [object-designer](./object-designer.md)
+- [business-process](./business-process.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。

@@ -95,3 +95,27 @@
 - 嵌套 Modal：`embedded-flow-designer-modal` 近全屏，用于子流程等第二层编辑
 
 自动保存与脏离开以 `BusinessProcessDesigner` 为准；本页负责宿主尺寸与返回语义。
+## 验收检查点
+
+- [ ] 顶栏显示过程名；长名 ellipsis
+- [ ] 设计器高度 ≥620（桌面独立页）
+- [ ] embedded 时高度吃父、按钮为「关闭」
+- [ ] returnTo 回原应用工作台路径
+- [ ] ≤900 隐藏 boundary 文案
+- [ ] 加载失败 Result 可返回
+- [ ] 嵌套 Modal 近全屏可关
+## 相关深稿
+
+- [application-runtime](./application-runtime.md)
+- [application](./application.md)
+- [trigger](./trigger.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+> DESIGN：页面根不叠白卡/大 padding；可滚动 flex 子项须 `min-height:0`。

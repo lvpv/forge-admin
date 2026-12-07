@@ -89,3 +89,33 @@ modelSchema, pageSchema, formDesignerSchema, viewSchema, linkageSchema
 ```
 
 缺 `modelSchema` 或 `pageSchema` 则不挂 `LowcodePreviewPane`。对象选项 label 对 PRIMARY 追加「（主对象）」。继续设计固定 `panel=list`，与列表优先预览心智一致。
+## 验收检查点
+
+- [ ] 无对象 Result CTA 进 objects section
+- [ ] 多对象切换更新 query.objectId
+- [ ] PRIMARY 默认选中
+- [ ] PreviewPane 仅有双 schema 时出现
+- [ ] 「继续设计」进 list 面板带 returnTo
+- [ ] 404 回应用总览
+- [ ] ≤760 顶栏纵排
+## 相关深稿
+
+- [object-designer](./object-designer.md)
+- [application](./application.md)
+- [application-runtime](./application-runtime.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+> DESIGN：页面根不叠白卡/大 padding；可滚动 flex 子项须 `min-height:0`。

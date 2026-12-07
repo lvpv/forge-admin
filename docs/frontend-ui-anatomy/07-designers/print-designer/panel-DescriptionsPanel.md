@@ -1,29 +1,67 @@
 # DescriptionsPanel
 
 **ID**: `DESIGNER.print.panel.DescriptionsPanel`
-**源码**: forge-admin-ui/src/components/print/designer/panels/DescriptionsPanel.vue
-**模式/壳**: DESIGNER.print · 右栏
+**源码**: `panels/DescriptionsPanel.vue`
+**模式/壳**: DESIGNER.print · 右栏属性
 
 ## 1. 信息架构与结构树
-描述列表布局
+
+```text
+DescriptionsPanel（type=DESCRIPTIONS）
+├─ 布局：列数 · 尺寸 · 标签位置/对齐 · 边框
+├─ 标题字号/对齐/加粗
+└─ 项列表：标签 · 字段绑定 · 增删排序
+```
 
 ## 2. 尺寸与样式 Token
-表单项密度跟随设计器；Tab 切换不因 style patch 重置（仅选中 identity 变时重置）。
 
-## 3. 状态表
-无选中时部分 Tab 隐藏；只读 canManage=false。
+| 元素 | 尺寸/色/圆角/边框/字号 |
+|------|------------------------|
+| 项行 | 紧凑可拖 |
+| 小表单 | size=small |
 
-## 4. 交互步骤
-选元素→改属性即时入 store history。
+## 3. 字段 / 控件表
 
-## 5. 子组件与数据依赖
-usePrintDesignerStore.activeElement / activeSurface。
+| Label | 控件 | 默认 / 校验 | 显隐条件 |
+|-------|------|-------------|----------|
+| 列数 | InputNumber/Select | ≥1 | DESCRIPTIONS |
+| 尺寸 | Select | — | 始终 |
+| 标签位置/对齐 | Select | — | 始终 |
+| 边框 | Switch | — | 始终 |
+| 标题样式 | 字号/对齐/加粗 | — | 始终 |
+| 项.label / 字段 | Input + FieldPicker | — | 列表 |
 
-## 6. 空态 / Loading / 错误
-无选中显示纸张或占位。
+## 4. 状态表
 
-## 7. 响应式与暗色
-右栏可关。
+| 状态 | 视觉 | 触发 |
+|------|------|------|
+| 非 DESCRIPTIONS | 不挂载 | PropertyTabs v-if |
 
-## 8. 跨库复刻清单
-- [ ] 与元素 type 显隐正确
+## 5. 交互步骤
+
+1. 改布局/项 → patchSelected 即时。
+
+## 6. 子组件与数据依赖
+
+字段目录 catalog。
+
+## 7. 空态 / Loading / 错误
+
+无项：显示添加。
+
+## 8. 响应式与暗色
+
+右栏可关；表单项 `size=small`；暗色用 `--text-*` / `--border-light`；ColorPicker 值文字常隐藏（CSS）。
+
+## 9. 跨库复刻清单
+
+- [ ] 按元素 type / surface.kind 显隐
+- [ ] 改属性即时入 print store history
+- [ ] 无选中不误展示元素专属项
+
+## 与 store / history
+
+- 使用 `usePrintDesignerStore`（Pinia）。
+- 属性修改多走 `store.patchSelected` / `patchSurface` / `execute(doc=>…)`，**即时写入并进 history**（与流程抽屉 draft 不同）。
+- `canManage=false` 时控件禁用或隐藏写入口。
+- 无选中：部分 Tab 退回纸张/区块几何或占位 tip。

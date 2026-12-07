@@ -113,3 +113,11 @@ draft 影响 UI：`objectName/displayField/icon/status/description/fields/modelS
 | applicationPages | 流程/应用页上下文 |
 
 `confirm-dirty-switch` 在 `fieldDraftDirty` 时为 false（字段管理自管确认）。`compact-embedded` 仅 embedded 且 `flow-app`。
+## 验收检查点
+
+- [ ] 脏切换确认（字段草稿例外策略）
+- [ ] code-app 藏预览发布
+- [ ] 表映射在 fields/model 展开
+- [ ] flow-app compact 嵌入
+- [ ] 发布清单可 fix 跳面板
+- [ ] returnTo / embedded close

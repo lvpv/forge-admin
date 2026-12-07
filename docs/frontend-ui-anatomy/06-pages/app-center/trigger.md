@@ -98,3 +98,24 @@
 Modal 宽 680；`label-placement=left` `label-width=100`。场景模板 `applyScenarioTemplate` 预填类型/事件，降低空白表单成本。定时配置（非 developerMode）暴露：到期字段、提前/回看天数、批次、最小间隔、分层提醒列表——符合「业务向导优先、脚本进高级」偏好。
 
 表 `scroll-x=1040` 保证操作列在窄屏仍可横滑到达。
+## 验收检查点
+
+- [ ] 顶栏 legacy alert 可见且可跳业务流程
+- [ ] legacyReadOnly 无新增、表单不可改
+- [ ] 四统计与筛选/分页联动
+- [ ] 表横向滚动可达操作列
+- [ ] 定时字段仅在定时类型显示
+- [ ] 场景模板可预填
+- [ ] embedded 去 pad、藏大标题
+## 相关深稿
+
+- [engines](./engines.md)
+- [business-process](./business-process.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+- 对照范文 `06-pages/system/user.md` 补齐缺行 Token/状态后再换库。
+
+> DESIGN：页面根不叠白卡/大 padding；可滚动 flex 子项须 `min-height:0`。

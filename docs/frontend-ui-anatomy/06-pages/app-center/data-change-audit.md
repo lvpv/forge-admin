@@ -104,3 +104,17 @@
 - 保持业务字段名，不要求用户填 objectCode
 
 详情字段分页固定 `pageNum=1, pageSize=100`；揭示后本地 map 更新 `before/after/masked/canReveal`。Modal `segmented content + soft footer` 与系统审计详情密度对齐。
+## 验收检查点
+
+- [ ] 只读：无新增勾选批量导出
+- [ ] 未选页面点查询 warning
+- [ ] 应用变更清空字段并可能自动选页
+- [ ] 详情 Modal ≥1080 逻辑宽
+- [ ] 揭示原值必须填原因
+- [ ] 头+表 gap 8，无整页大白卡套娃
+## 相关深稿
+
+- [code-rules](./code-rules.md)
+- [index](./index.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。

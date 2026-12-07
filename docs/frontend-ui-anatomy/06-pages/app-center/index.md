@@ -108,3 +108,18 @@
 | keyword / status / page | 筛选与分页 |
 
 最近访问写入 localStorage（约 30 个应用 id），范围段控 RECENT 读取。卡「更多」菜单项必须带左侧语义图标（DESIGN.md §6）。左栏折叠宽度 52 与「宽不能过窄」偏好折中：展开默认 236。
+## 验收检查点
+
+- [ ] 左树与右卡双滚动互不带动整页
+- [ ] 折叠 52 / 展开 ≥220
+- [ ] 设计访问默认新页签
+- [ ] 更多菜单项均有左图标
+- [ ] view=market 深链
+- [ ] 空态 IllustratedEmpty + 新建
+## 相关深稿
+
+- [suite](./suite.md)
+- [application-runtime](./application-runtime.md)
+- [engines](./engines.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。

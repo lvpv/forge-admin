@@ -102,3 +102,20 @@ resolveEngineEntry = item.entry || first(canOpen binding).entryUrl
 ```
 
 报表入口写死 `/app-center/stats`（与 stats-dashboard 路由别名需保持一致）。触发器卡跳 `/app-center/trigger` 历史页，新产品应引导业务流程画布（见 trigger 深稿告警）。
+## 验收检查点
+
+- [ ] 五卡齐全且 action 文案正确
+- [ ] 接入数只计 status=1
+- [ ] 有 entry 的按钮可跳对应路由
+- [ ] BusinessTopNav capability 高亮
+- [ ] 窄屏 grid 自动少列
+- [ ] 非营销大图/渐变英雄区
+## 相关深稿
+
+- [trigger](./trigger.md)
+- [stats-dashboard](./stats-dashboard.md)
+- [index](./index.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
+
+> DESIGN：页面根不叠白卡/大 padding；可滚动 flex 子项须 `min-height:0`。

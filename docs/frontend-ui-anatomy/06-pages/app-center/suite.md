@@ -103,3 +103,18 @@
 - 条件 `BusinessObjectDesignerPage`（设计对象）
 
 验收面板 `@action` 可驱动新建对象、打开设计等补齐路径；`@object-click` 定位到对应 ObjectCard。统计「本页启用」基于当前入口页 `status===1` 计数，不是全域。
+## 验收检查点
+
+- [ ] 头像 IconRenderer / 字首双态
+- [ ] 三统计数字正确
+- [ ] 对象/入口独立分页与 empty
+- [ ] 右侧验收 sticky；≤1100 下沉
+- [ ] 新建对象/入口抽屉可保存回刷
+- [ ] 删除业务域回应用中心
+## 相关深稿
+
+- [object](./object.md)
+- [index](./index.md)
+- [stats-dashboard](./stats-dashboard.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。

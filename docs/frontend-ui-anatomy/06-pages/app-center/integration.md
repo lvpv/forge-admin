@@ -109,3 +109,18 @@ API：`businessAppPage` / `Detail` / `OpenInfo` / `delete` / `updateStatus` / `b
 | select 宽 | 190 | 180 |
 
 打开外链均 `noopener,noreferrer`；删除文案区分「集成入口/移动入口」。
+## 验收检查点
+
+- [ ] 平台摘要随字典项渲染
+- [ ] 类型筛选后计数/网格一致
+- [ ] 新建预填 INTEGRATION/API
+- [ ] 打开走 openInfo 校验
+- [ ] 分页 6/12/24
+- [ ] ≤620 单列
+## 相关深稿
+
+- [mobile](./mobile.md)
+- [app-entry](./app-entry.md)
+- [engines](./engines.md)
+
+复刻顺序建议：先对齐信息架构与滚动容器，再落 Token 表，最后替换控件库。
