@@ -20,6 +20,15 @@
 
 滚动：侧栏列表自滚；主区内容自滚。
 
+### 面板拆分
+
+| 面板 | 职责 |
+|------|------|
+| `generator-sidebar` | 会话列表；可折叠 |
+| `stage-progress` | 生成阶段可视化 |
+| `message-list` | 用户/助手气泡 + 推理折叠 + typing |
+| 配表弹层 | ImportDbTable / SchemaField 等 |
+
 ## 2. 尺寸与样式 Token
 
 本页使用**局部主题变量**（`:root` 于 css 文件，复刻须隔离以免污染全局）：

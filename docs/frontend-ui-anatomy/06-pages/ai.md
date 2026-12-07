@@ -16,10 +16,10 @@
 | `PAGE.ai.capability.grant` | 能力授权 | `/ai/capability/grant` | PATTERN.aicrud-workbench | 用户壳 | DictTag、ai-form | 常规壳内页 | `views/ai/capability/grant.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 | — |
 | `PAGE.ai.capability.invocation` | 调用记录 | `/ai/capability/invocation` | PATTERN.aicrud-workbench | 用户壳 | ai-form | 常规壳内页 | `views/ai/capability/invocation.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 | — |
 | `PAGE.ai.context_config` | 上下文配置 | `/ai/context-config` | PATTERN.aicrud-workbench | 用户壳 | DictTag、ai-form | 常规壳内页 | `views/ai/context-config.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 | [深稿](./ai/context-config.md) |
-| `PAGE.ai.crud_config` | CRUD 配置 | `/ai/crud-config` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/ai/crud-config.vue` | 对照源码信息架构；外框交给壳/SystemPageLayout；换库只换控件。 | — |
-| `PAGE.ai.crud_generator` | CRUD 生成器 | `/ai/crud-generator` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/ai/crud-generator.vue` | 对照源码信息架构；外框交给壳/SystemPageLayout；换库只换控件。 | [深稿](./ai/crud-generator.md) |
-| `PAGE.ai.crud_page` | CRUD 页面 | `/ai/crud-page` | PATTERN.aicrud-workbench | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/ai/crud-page.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 | — |
-| `PAGE.ai.dashboard_generate_record` | 看板生成记录 | `/ai/dashboard-generate-record` | PATTERN.aicrud-workbench | 用户壳 | DictTag、ai-form | 常规壳内页 | `views/ai/dashboard-generate-record.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 | — |
+| `PAGE.ai.crud_config` | CRUD 配置 | `/ai/crud-config` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/ai/crud-config.vue` | 遗留跳转壳；CTA 指向生成器 | [深稿](./ai/crud-config.md) |
+| `PAGE.ai.crud_generator` | CRUD 生成器 | `/ai/crud-generator` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/ai/crud-generator.vue` | 左会话+阶段条+推理折叠 | [深稿](./ai/crud-generator.md) |
+| `PAGE.ai.crud_page` | CRUD 页面 | `/ai/crud-page` | PATTERN.aicrud-workbench | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/ai/crud-page.vue` | 运行时 Schema 三分态 | [深稿](./ai/crud-page.md) |
+| `PAGE.ai.dashboard_generate_record` | 看板生成记录 | `/ai/dashboard-generate-record` | PATTERN.aicrud-workbench | 用户壳 | DictTag、ai-form | 常规壳内页 | `views/ai/dashboard-generate-record.vue` | 1080 多 Tab 只读详情 | [深稿](./ai/dashboard-generate-record.md) |
 | `PAGE.ai.knowledge.list` | 知识库 | `/ai/knowledge/list` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/ai/knowledge/list.vue` | 对照源码信息架构；外框交给壳/SystemPageLayout；换库只换控件。 | — |
 | `PAGE.ai.lowcode_apps` | 低代码应用(遗留) | `/ai/lowcode-apps` | PATTERN.card-asset-grid | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/ai/lowcode-apps.vue` | 工具条+卡片网格+分页/空态；禁色条与按钮堆叠。 | [深稿](./ai/lowcode-apps.md) |
 | `PAGE.ai.lowcode_builder` | 低代码构建器(遗留) | `/ai/lowcode-builder` | PATTERN.designer-shell | 用户壳 | lowcode-builder 组件 | 遗留 deprecated | `views/ai/lowcode-builder.vue` | 优先应用中心对象设计 | [深稿](./ai/lowcode-builder.md) |
@@ -29,7 +29,7 @@
 | `PAGE.ai.model` | 模型 | `/ai/model` | PATTERN.aicrud-workbench | 用户壳 | AuthImage、DictTag、ai-form | 常规壳内页 | `views/ai/model.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 | [深稿](./ai/model.md) |
 | `PAGE.ai.page_template` | 页面模板 | `/ai/page-template` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/ai/page-template.vue` | 对照源码信息架构；外框交给壳/SystemPageLayout；换库只换控件。 | [深稿](./ai/page-template.md) |
 | `PAGE.ai.prompt_template` | 提示词模板 | `/ai/prompt-template` | PATTERN.aicrud-workbench | 用户壳 | DictTag、ai-form | 常规壳内页 | `views/ai/prompt-template.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 | [深稿](./ai/prompt-template.md) |
-| `PAGE.ai.provider_model` | 供应商模型 | `/ai/provider-model` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/ai/provider-model.vue` | 对照源码信息架构；外框交给壳/SystemPageLayout；换库只换控件。 | — |
+| `PAGE.ai.provider_model` | 供应商模型 | `/ai/provider-model` | PATTERN.master-detail | 用户壳 | ResourceConfigurationWorkspace | aside 264 资源控制台 | `views/ai/provider-model.vue` | 壳挂 Workspace；分区 nav | [深稿](./ai/provider-model.md) |
 | `PAGE.ai.provider` | 模型供应商 | `/ai/provider` | PATTERN.aicrud-workbench | 用户壳 | AuthImage、DictTag、ai-form | 常规壳内页 | `views/ai/provider.vue` | AiCrud Schema 驱动；勿自加页面 padding/白卡。 | [深稿](./ai/provider.md) |
 | `PAGE.ai.session` | 会话 | `/ai/session` | PATTERN.custom | 用户壳 | AuthImage | 常规壳内页 | `views/ai/session.vue` | 对照源码信息架构；外框交给壳/SystemPageLayout；换库只换控件。 | [深稿](./ai/session.md) |
 | `PAGE.ai.skill` | 技能 | `/ai/skill` | PATTERN.custom | 用户壳 | 页面内自研子组件 | 常规壳内页 | `views/ai/skill/index.vue` | 对照源码信息架构；外框交给壳/SystemPageLayout；换库只换控件。 | — |

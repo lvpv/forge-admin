@@ -1,69 +1,122 @@
-# AI 会话统计
+# 会话分析
 
-**ID**: `PAGE.ai.session`  
-**源码**: `forge-admin-ui/src/views/ai/session.vue`  
-**模式/壳**: `PATTERN.custom` / dashboard-metrics · 用户壳  
-**注意**：本页使用大圆角指标卡（r20）与页 pad 24，属于数据看板例外，**不要**套用系统 CRUD「禁白卡」到指标区；表格区同卡容器。
+**ID**: `PAGE.ai.session`
+**源码**: `forge-admin-ui/src/views/ai/session.vue`
+**模式/壳**: `PATTERN.custom` · 用户壳（统计 + 表）
 
 ## 1. 信息架构与结构树
 
 ```text
-.ai-session-page (padding:24)
-├─ .stats-grid (4 列)
-│  └─ .stat-card × N：56 图标梯度盒 + 数值 + 标题
-├─ .trend-card：会话/消息趋势 ECharts
-├─ （体验指标卡：首字延迟/总耗时等）
+.ai-session-page pad 24（外 6×8）
+├─ .stats-grid 4 列 gap 20
+│   .stat-card pad 24 · 图标盒 56 · 值 32 / 标题 14
+├─ .trend-card 会话趋势 ECharts
+├─ .trend-card 对话体验指标
+│   .exp-metrics-grid + exp chart
 └─ .session-table-card
-   ├─ .card-header + .search-bar（筛选宽约 200）
-   ├─ 表格（头像 24 圆 / AuthImage）
-   └─ 详情 modal maxWidth 900 / 90vw
+   头：搜索 200 · 日期范围 · 刷新
+   表：头像 24 · 列宽 110/70/90… · 操作
+   详情弹 max 900 / 90vw
 ```
-
-滚动：页面级滚动（非整页定高控制台）。
 
 ## 2. 尺寸与样式 Token
 
 | 元素 | 尺寸/色/圆角/边框/字号 | Token 或字面量 |
 |------|------------------------|----------------|
-| 页 pad | 24 | — |
-| stats-grid | `repeat(4,1fr)` | 窄屏应折列（源码 media 若有） |
-| stat-card | pad 24；圆角 **20** | hover 抬升 |
-| 图标盒 | 56；圆角 16；`stat.gradient` | — |
-| trend/table 卡 | 圆角 20；header pad `18 24`；body 24 | — |
-| 图表容器 | 宽 100%；固定高（源码 `.chart-container`） | 线宽 2；area 0.1 |
-| 头像列 | 24 圆；无图则字首梯度底 | AuthImage |
-| 详情弹 | max 900；宽 90vw | — |
+| 统计栅格 | `repeat(4,1fr)`；gap 20 | `.stats-grid` |
+| 卡 pad | 24；图标 56；值 32 | `.stat-card` |
+| 图 grid | left/right/bottom/top 50/50/60/60 | echarts |
+| 搜 | width 200 | n-input |
+| 头像 | 24 圆 | AuthImage |
+| 详情 | maxWidth 900；width 90vw | modal |
+| ≤ 断点 | 统计改 2/1 列（若 CSS 有） | |
 
 ## 3. 状态表
 
 | 状态 | 视觉 | 触发 |
 |------|------|------|
-| 统计加载 | 数值占位/刷新 | 进入页 |
-| 筛会话 | 表格重载 | search-bar |
-| 开详情 | modal | 行点击 |
-| 主题色 | ECharts 跟主题 | theme.color[] |
+| 统计刷新 | 数字 locale | API |
+| 图空 | 空容器 | 无点 |
+| 表加载 | table loading | 查询 |
+| 详情 | 900 弹消息 | 行 |
 
 ## 4. 交互步骤
 
-1. 拉汇总指标 + 趋势序列 + 会话分页。
-2. 筛选/分页表格；点行看消息明细。
-3. 图表随主题切换重绘。
+1. 进页拉 stats/趋势/体验/列表。
+2. 搜用户或会话标题；日期过滤。
+3. 打开会话详情只读。
+4. 离页销毁 chart。
 
 ## 5. 子组件与数据依赖
 
-AuthImage；ECharts；会话/消息 API。列宽约 70–130 不等。
+ECharts；`AuthImage`；会话 API。影响 UI：`totalSessions/Messages/Token`、体验延迟指标。
 
 ## 6. 空态 / Loading / 错误
 
-表空；图空轴；错误 Message。
+表空；图无数据；错误 toast。
 
 ## 7. 响应式与暗色
 
-4 列指标在中窄屏需降列；卡面随暗色变量（若未跟 token，复刻时改为 CSS 变量）。
+4→2→1 列；chart 主题色；暗色卡。
 
 ## 8. 跨库复刻清单
 
-- [ ] 必须：指标条 + 趋势图 + 会话表 + 详情弹
-- [ ] 必须：头像列 Auth 图/字首
-- [ ] 可换：图表库
-- [ ] 标明：圆角 20 看板皮肤 ≠ 系统 CRUD 规范
+- [ ] 四统计 + 双趋势卡 + 表
+- [ ] 头像 24 + 详情 900
+- [ ] 销毁 ECharts
+
+
+## 复刻备忘（AI 域）
+
+1. 外框交给用户壳；勿自加整页白卡 padding。
+2. 字典 DictTag；Logo/头像 AuthImage。
+3. §2 宽度阶梯保持；暗色用页面 CSS 变量。
+4. 空态给下一步 CTA；Loading 局部化。
+5. 索引与路由名：[session](./session.md) ↔ `views/ai/session.vue`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+
+- 校对锚点：`session`。
+

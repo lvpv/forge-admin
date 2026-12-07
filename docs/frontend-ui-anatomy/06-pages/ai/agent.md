@@ -26,10 +26,28 @@
 └─ viewMode=workbench：.agent-workbench
    ├─ header.workbench-header
    │   返回 · 标题/副标题 · 动作（设置/对话…）
-   └─ .workbench-body
-      ├─ .orchestration-panel → AgentConfigForm 等
-      └─ 资源绑定 → AgentResourceBindingPanel
+   └─ .workbench-body（双栏）
+      ├─ .orchestration-panel → AgentConfigForm
+      │    模型/路由/参数 · 打开工具数/问题数/上下文预览
+      │    @open-tools / @open-context → 弹层
+      └─ .chat-panel「调试与预览」
+         ├─ chat-header（hint 已发布可试聊 · 新会话）
+         ├─ .chat-scroll ← 滚动
+         │   消息 meta · reasoning details · ChatRunTrace · 气泡
+         └─ 输入发送
+└─ 同级弹层：工具绑定 / 上下文配置 / AgentResourceBindingPanel 等
 ```
+
+### 面板拆分
+
+| 面板 | 职责 | 关键交互 |
+|------|------|----------|
+| 市场 `resource-*` | 卡片资产浏览 | 搜/筛/分页/启用/进工作台 |
+| `AgentConfigForm` | 编排主表单 | 供应商·模型·路由策略·计数徽章 |
+| `chat-panel` | 页内试聊 | 与 agent-chat 独立；发布态才鼓励试聊 |
+| `AgentResourceBindingPanel` | 工具/资源绑定 | 由表单事件或侧动作打开 |
+| 工具/上下文 Modal | 列表多选绑定 | 计数回写 Form props |
+
 
 ## 2. 尺寸与样式 Token
 

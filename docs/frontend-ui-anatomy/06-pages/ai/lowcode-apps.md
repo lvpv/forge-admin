@@ -31,6 +31,16 @@
          welcome 能力格 / stream 面板 / result 摘要栅格与列
 ```
 
+### 面板拆分（AI 创建弹）
+
+| 面板 | 职责 |
+|------|------|
+| `lc-agent-topbar` | 品牌 + 保存指示 + 关闭 |
+| `lc-agent-input` | 需求表单、芯片、开始卡 |
+| `lc-step-rail` | 流水线步骤状态 |
+| `lc-agent-output` | welcome / stream 双 pre / result 摘要 |
+| 列表 `apps-board` | 过滤 + 卡网格 + 分页 |
+
 ## 2. 尺寸与样式 Token
 
 | 元素 | 尺寸/色/圆角/边框/字号 | Token 或字面量 |

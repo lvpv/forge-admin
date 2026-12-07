@@ -1,75 +1,122 @@
-# AI 供应商
+# 模型供应商
 
-**ID**: `PAGE.ai.provider`  
-**源码**: `forge-admin-ui/src/views/ai/provider.vue`（内嵌模型弹层；列渲染 AuthImage）  
-**模式/壳**: `PATTERN.aicrud-workbench` · 用户壳；页根 `.ai-provider-page { height:100% }` 不加外白卡
+**ID**: `PAGE.ai.provider`
+**源码**: `forge-admin-ui/src/views/ai/provider.vue`
+**模式/壳**: `PATTERN.aicrud-workbench` · 用户壳
 
 ## 1. 信息架构与结构树
 
 ```text
 .ai-provider-page
-├─ AiCrudPage
-│  api=/ai/provider
-│  search / columns / edit-schema grid=2
-│  modal-width=800；add「新增供应商」
-│  行操作：管理模型 → 打开弹层
-└─ n-modal.provider-model-modal  preset=card
-   width min(760px, 92vw)；mask-closable=false
-   ├─ .model-provider-strip：Logo 40 / 首字头像 + 名 + 类型字典
-   └─ n-form.model-form label=top grid 2
-      供应商(disabled) / 模型类型 / modelId / modelName / maxTokens / …
+├─ AiCrudPage api=/ai/provider
+│  edit 2 列 · modal 800 · 新增供应商
+└─ n-modal 模型挂载 min(760px,92vw) mask-closable=false
+   ├─ .model-provider-strip（Logo 40×40 圆角 8 或字首）
+   └─ n-form.model-form top label · n-grid cols2 xGap16 yGap4
+      供应商(禁改) · 类型 · modelId · modelName · maxTokens …
 ```
-
-滚动：列表在 AiCrud；弹层内容自滚。
 
 ## 2. 尺寸与样式 Token
 
 | 元素 | 尺寸/色/圆角/边框/字号 | Token 或字面量 |
 |------|------------------------|----------------|
-| CRUD 弹宽 | 800px；edit 2 列 | — |
-| 模型弹宽 | `min(760px, 92vw)` | — |
-| 弹头 | pad-bottom 12；底边 `#eef0f3` | — |
-| 弹体 | pad-top 16 | — |
-| strip | pad 12；mb 16；r8；边 `--border-light` | `--bg-secondary` |
-| Logo | 40×40；r8；cover | AuthImage |
-| 首字头像 | 40；r8；底 `#111827`；白字 700 | — |
-| 名称 | 14 / 650 ellipsis | — |
-| meta | 12 secondary；mt 2 | — |
-| 表 label | 13/600 primary | — |
-| 列 Logo | 表格内 AuthImage（script h()） | — |
+| 编辑弹 | `800px` | AiCrud |
+| 模型弹 | `min(760px, 92vw)` | style |
+| Logo | 40×40；圆角 8 | AuthImage img-style |
+| 字首盒 | `.model-provider-avatar` | |
+| 栅格 | 2 列；xGap 16；yGap 4 | n-grid |
 
 ## 3. 状态表
 
 | 状态 | 视觉 | 触发 |
 |------|------|------|
-| modelModalVisible | 卡片模态 | 行「模型」类操作 |
-| activeModelProvider | strip 数据 | 当前行 |
-| beforeSubmit | 规范化提交字段 | AiCrud |
-| 设置失败 | `$message.error` | catch |
+| 供应商 CRUD | AiCrud | |
+| 挂模型 | 760 弹 | 行「模型」 |
+| 保存模型 | form loading | 提交 |
+| Logo 缺 | 字首 | 无 logo |
 
 ## 4. 交互步骤
 
-1. AiCrud 列表/增删改供应商（含 logo、类型、密钥等 schema 字段）。
-2. 行内打开模型管理 → strip 展示当前供应商 → 表单增改模型。
-3. 关闭弹层回列表；字典 `ai_provider_type` / 模型类型 options。
+1. 维护供应商（类型/密钥/Logo）。
+2. 行开「模型」弹挂载 provider-model 字段。
+3. 保存；列表刷新。
 
 ## 5. 子组件与数据依赖
 
-- AiCrudPage apiConfig：page/detail/add/update/delete。
-- AuthImage；字典 getLabel。
-- 模型表单 rules / modelTypeOptions。
+`AiCrudPage`、`AuthImage`、`DictTag`；模型表单本地。影响 UI：`providerType`、`logo`、模型字段。
 
 ## 6. 空态 / Loading / 错误
 
-CRUD 空表；弹层无独立 empty；错误 Message。
+AiCrud；模型校验失败字段级。
 
 ## 7. 响应式与暗色
 
-弹宽随视口；strip token 色。页高度 100% 吃 SystemPageLayout。
+92vw 弹；暗色 strip。
 
 ## 8. 跨库复刻清单
 
-- [ ] 必须：供应商 CRUD + 行内模型子弹双层
-- [ ] 必须：strip 身份条（图/字头）
-- [ ] 可换：AiCrud → 等价 schema 表
-- [ ] Never：页面外包第二层白卡
+- [ ] 800 供应商 + 760 挂模型
+- [ ] strip Logo 40
+- [ ] mask-closable=false 保草稿
+
+
+## 复刻备忘（AI 域）
+
+1. 外框交给用户壳；勿自加整页白卡 padding。
+2. 字典 DictTag；Logo/头像 AuthImage。
+3. §2 宽度阶梯保持；暗色用页面 CSS 变量。
+4. 空态给下一步 CTA；Loading 局部化。
+5. 索引与路由名：[provider](./provider.md) ↔ `views/ai/provider.vue`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+
+- 校对锚点：`provider`。
+

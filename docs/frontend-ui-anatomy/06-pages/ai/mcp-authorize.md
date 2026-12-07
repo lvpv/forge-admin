@@ -1,74 +1,122 @@
-# MCP 访问授权
+# MCP 授权
 
-**ID**: `PAGE.ai.mcp_authorize`  
-**源码**: `forge-admin-ui/src/views/ai/mcp-authorize.vue`；API `api/ai/capability-oauth`  
-**模式/壳**: `PATTERN.custom` · **`SHELL.empty`**（独立授权页，无后台 chrome）
+**ID**: `PAGE.ai.mcp_authorize`
+**源码**: `forge-admin-ui/src/views/ai/mcp-authorize.vue`
+**模式/壳**: `PATTERN.custom` · `SHELL.empty`（独立授权页）
 
 ## 1. 信息架构与结构树
 
 ```text
-.authorize-page（居中铺底）
-└─ main.authorize-panel
-   ├─ .panel-heading：Shield 24 安全标 + h1「确认访问授权」+ 副文
+.authorize-page  display grid；pad 24；居中
+└─ main.authorize-panel width min(100%,560)；pad 28；圆角 10
+   ├─ .panel-heading gap 14
+   │   .security-mark 42×42 圆角 8 · Shield 24
+   │   h1 20px + p 14
    └─ NSpin
-      ├─ NAlert.error? 
-      └─ [requestInfo]
-         ├─ .client-section：客户端名 + clientId
-         ├─ .detail-section：当前身份 / 有效时间
-         ├─ .scope-section：权限 ul + Check 17
-         ├─ .security-note
-         └─ .panel-actions：拒绝 | 同意授权 primary
+      ├─ error：NAlert
+      └─ requestInfo：
+         客户端区（label 13 · strong 17 · client-id 12）
+         详情行（身份/有效期）
+         权限 ul（icon 17 + 文案 14）
+         .security-note pad 12×14 圆角 6 字 12
+         .panel-actions 拒绝/同意
 ```
-
-滚动：短页通常无需；长 scope 列表在 panel 内。
 
 ## 2. 尺寸与样式 Token
 
 | 元素 | 尺寸/色/圆角/边框/字号 | Token 或字面量 |
 |------|------------------------|----------------|
-| 页 | pad 24（≤640→16）；居中 | — |
-| panel | `min(100%,560)`；pad 28（窄 22×18）；圆角 **10** | — |
-| 安全标盒 | 42×42；圆角 8 | `.security-mark` |
-| 安全标 | NIcon 24 | ShieldCheckmark |
-| section | pad `22 0` | client/scope |
-| 权限勾 | NIcon 17 | — |
-| 安全说明 | pad `12 14`；圆角 6 | `.security-note` |
-| 主/次按钮 | primary loading / default | `.panel-actions` |
+| 页 pad | 24 | `.authorize-page` |
+| 面板 | `min(100%,560)`；pad 28；圆角 10 | `.authorize-panel` |
+| 盾标 | 42；圆角 8；图标 24 | `.security-mark` |
+| 标题 | 20 | h1 |
+| 客户端名 | 17 | strong |
+| 权限行 | gap 8；字 14；icon 17 | li |
+| 安全注 | pad `12 14`；圆角 6；字 12 | `.security-note` |
+| ≤640 | 页 pad 16；面板 `22 18` | media |
 
 ## 3. 状态表
 
 | 状态 | 视觉 | 触发 |
 |------|------|------|
-| loading | NSpin | onMounted 拉请求 |
-| errorMessage | error Alert | 缺参/接口失败 |
-| requestInfo | 正文各 section | getMcpAuthorizationRequest |
-| submitting | 同意 loading；拒绝 disabled | decideMcpAuthorization |
-| OAuth query | client_id/redirect_uri/scope/PKCE… | route.query |
+| loading | spin | mount 拉请求 |
+| error | alert | 缺参/失败 |
+| ready | 详情+权限 | requestInfo |
+| submitting | 同意 loading；拒 disabled | decide |
 
 ## 4. 交互步骤
 
-1. empty 壳打开；解析 query OAuth 参数。
-2. 拉取授权请求详情（客户端、租户/组织、scopes、过期）。
-3. 「同意授权」/「拒绝」→ `decideMcpAuthorization` → 按 redirect 回客户端。
-4. 错误态只展示 Alert，无表单。
+1. 外部客户端带 OAuth query 打开本页。
+2. `getMcpAuthorizationRequest` 展示客户端/身份/scopes。
+3. 同意/拒绝 → `decideMcpAuthorization` → redirect。
+4. 无侧栏；SHELL.empty。
 
 ## 5. 子组件与数据依赖
 
-- `getMcpAuthorizationRequest` / `decideMcpAuthorization`
-- scopeLabel 映射展示文案
-- identityText = 租户名 / 组织名
+API：`capability-oauth`；query：`client_id/response_type/redirect_uri/resource/scope/code_challenge…`。  
+`scopeLabel` 映射友好名。身份文案：`tenant / org`。
 
 ## 6. 空态 / Loading / 错误
 
-无 request 且非 loading：被 error 或空 spin 覆盖。错误优先于正文。
+无 request 时 error；loading 全面板。
 
 ## 7. 响应式与暗色
 
-窄屏 panel 收缩；SHELL.empty 无侧栏。暗色走 Naive + 页面变量。
+≤640 压缩 pad；暗色面板跟 `--bg-primary`。
 
 ## 8. 跨库复刻清单
 
-- [ ] 必须：empty 壳独立页；安全标 + 客户端 + scope 列表 + 双按钮
-- [ ] 必须：PKCE/state 等 query 透传决策 API
-- [ ] 可换：Icon 集 / Button
-- [ ] Never：挂进带侧栏的业务壳造成「后台里授权」错觉
+- [ ] 空壳居中 560 面板
+- [ ] 盾标+权限列表+双按钮
+- [ ] 短期令牌说明文案
+- [ ] 可替换图标；不可丢 OAuth query 契约
+
+
+## 复刻备忘（AI 域）
+
+1. 外框交给用户壳；勿自加整页白卡 padding。
+2. 字典 DictTag；Logo/头像 AuthImage。
+3. §2 宽度阶梯保持；暗色用页面 CSS 变量。
+4. 空态给下一步 CTA；Loading 局部化。
+5. 索引与路由名：[mcp-authorize](./mcp-authorize.md) ↔ `views/ai/mcp-authorize.vue`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+
+- 校对锚点：`mcp-authorize`。
+

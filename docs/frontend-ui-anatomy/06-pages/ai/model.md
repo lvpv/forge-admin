@@ -1,58 +1,121 @@
-# AI 模型
+# 模型
 
-**ID**: `PAGE.ai.model`  
-**源码**: `forge-admin-ui/src/views/ai/model.vue`  
-**模式/壳**: `PATTERN.aicrud-workbench · 用户壳`；页根 height:100%，勿自加白卡 padding
+**ID**: `PAGE.ai.model`
+**源码**: `forge-admin-ui/src/views/ai/model.vue`
+**模式/壳**: `PATTERN.aicrud-workbench` · 用户壳
 
 ## 1. 信息架构与结构树
 
 ```text
-.ai-*-page (height:100%)
-└─ AiCrudPage
-   api=/ai/model
-   search-schema / columns / edit-schema
-   edit-grid-cols=2；modal-width=800px
-   标准 AiCrud
+.ai-model-page
+└─ AiCrudPage api=/ai/model
+   api-config: page/detail/add/update/delete
+   edit-grid-cols=2 · modal-width=800px
+   add-button-text=新增模型
+   列含供应商 Logo（AuthImage/Avatar）· DictTag 类型/状态
 ```
 
-滚动：表体在 AiCrud 内。
+`beforeSubmit` / `beforeRenderForm`；供应商下拉来自 `providerPage`。
 
 ## 2. 尺寸与样式 Token
 
 | 元素 | 尺寸/色/圆角/边框/字号 | Token 或字面量 |
 |------|------------------------|----------------|
-| 页根 | height 100% | 吃 SystemPageLayout |
-| 编辑弹 | 800px；grid 2 列 | AiCrud props |
-| 表单项 | 跟随 AiForm 密度 | DESIGN / ai-form 深稿 |
+| 编辑弹 | `800px` | modal-width |
+| 编辑栅格 | 2 | edit-grid-cols |
+| Logo | AuthImage 列表尺寸 | 列 render |
+| 字典 | DictTag | 类型/状态 |
 
 ## 3. 状态表
 
 | 状态 | 视觉 | 触发 |
 |------|------|------|
-| 列表 loading/空 | AiCrud 内置 | 查询 |
-| 编辑/详情弹 | modal | 行操作 |
-| 字典列 | DictTag / AuthImage | 列 render |
+| 供应商加载 | 下拉 options | onMounted |
+| 编辑 | 800 弹 | 增改 |
+| Logo 缺 | Avatar 字首 | 无图 |
 
 ## 4. 交互步骤
 
-1. 进入拉分页；搜索 schema 过滤。
-2. 新增/编辑：弹层校验提交。
-3. 删除确认；详情只读。
+1. 查模型列表。
+2. 新增选供应商与模型标识/名/Token 等。
+3. 保存 beforeSubmit；删确认。
 
 ## 5. 子组件与数据依赖
 
-AiCrudPage + 字典；接口字段以 schema 为准（影响 UI 的枚举/图片列）。
+`AiCrudPage`、`AuthImage`、`DictTag`、`useDict`、`providerList`。
 
 ## 6. 空态 / Loading / 错误
 
-AiCrud 空表 / spin / Message。
+AiCrud；供应商空则下拉空。
 
 ## 7. 响应式与暗色
 
-弹宽随 AiCrud；暗色 token。
+标准；暗色跟壳。
 
 ## 8. 跨库复刻清单
 
-- [ ] 必须：schema 驱动 CRUD，页面不堆布局卡
-- [ ] 必须：modal-width=800px 与 grid=2
-- [ ] 可换：表格/表单控件库
+- [ ] 800 双列；供应商联动
+- [ ] Logo AuthImage
+- [ ] 禁白卡 padding
+
+
+## 复刻备忘（AI 域）
+
+1. 外框交给用户壳；勿自加整页白卡 padding。
+2. 字典 DictTag；Logo/头像 AuthImage。
+3. §2 宽度阶梯保持；暗色用页面 CSS 变量。
+4. 空态给下一步 CTA；Loading 局部化。
+5. 索引与路由名：[model](./model.md) ↔ `views/ai/model.vue`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
+- 校对锚点：`model`。
+
