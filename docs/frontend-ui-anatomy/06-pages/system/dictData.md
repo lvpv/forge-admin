@@ -1,71 +1,90 @@
 # 字典数据
 
-**ID**: `PAGE.system.dictData`
+**ID**: `PAGE.system.dictData`  
 **源码**:
-- `forge-admin-ui/src/views/system/dictData.vue`
+- `forge-admin-ui/src/views/system/dictData.vue`（薄挂载）
 - `forge-admin-ui/src/views/system/components/DictDataPanel.vue`
-**模式/壳**: `PATTERN.custom`；用户壳 + `SystemPageLayout`
+**模式/壳**: `PATTERN.aicrud-workbench` + 身份头；用户壳 + `SystemPageLayout`  
+**复用**：字典类型抽屉亦可嵌 `DictDataPanel`（`showBack=false`）
 
 ## 1. 信息架构与结构树
 
 ```text
-.page
-└─ 自定义布局（详见源码 template）
+.dict-data-page (flex column; height:100%; gap:16; min-height:0)
+├─ header.dict-data-header（固定；边框方卡；圆角 0）
+│  ├─ button.dict-data-back?（showBack；高 32）
+│  └─ .dict-data-identity
+│     ├─ 图标盒 32（book-type）
+│     └─ 标题「字典数据管理」+ 类型名
+│        ├─ meta：类型编码 code + 复制
+│        └─ empty：「未指定字典类型…」
+└─ AiCrudPage (flex:1)
+   api=/system/dict/data；lazy；modal 960；grid 24；label top；xGap16 yGap8
+   ├─ toolbar-end：树模式「展开/折叠全部」
+   ├─ toolbar-right-start：viewMode radio（列表/树）
+   └─ 表体滚动；树模式关分页
 ```
 
-> 路由页仅挂载 `DictDataPanel`（常由字典类型抽屉复用）。
-
-滚动容器：表体/抽屉正文/自定义 scroll 区在组件内部；页面根通常 `height:100%; overflow:hidden` 或交给壳。
+滚动：仅 AiCrud 表体；头不滚。
 
 ## 2. 尺寸与样式 Token
 
 | 元素 | 尺寸/色/圆角/边框/字号 | Token 或字面量 |
 |------|------------------------|----------------|
-| 页面容器 | height:100% / 跟随 SystemPageLayout | 壳层 |
-| 色板 | 背景/字色/边框 | `--bg-*` `--text-*` `--border-light` `--primary-color` |
-| 控件尺寸 | 工具按钮多为 size=small | Naive size |
+| 页根 | flex 列；gap **16**；height 100% | — |
+| header | pad `12 14`；边 1；**圆角 0** | `--bg-primary` / `--border-light` |
+| 返回钮 | h 32；pad `0 10`；字 13/500；圆角 0 | hover 主色 35% 边 + 6% 底 |
+| 返回 icon | 16 | — |
+| 身份图标 | 32；主色 10% 底；icon 18 | `--primary-color` |
+| 标题 | 15/600 lh 1.3 | `--text-primary` |
+| 编辑弹 | **960px**；`system-edit-form`；size small | — |
+| 列宽示例 | 标签/值/排序等约 100–172 | SystemTableCell / NTag |
 
-补充：对照源码 `<style>`；未写死处继承主题与 AiCrud/Naive 默认密度（系统页常用 small）。
+方角（radius 0）是本页刻意系统方卡语言，勿改成大圆角。
 
 ## 3. 状态表
 
 | 状态 | 视觉 | 触发 |
 |------|------|------|
-| 默认列表/主视图 | AiCrud 或自定义主区可见 | 进入路由 |
-| Loading | 表格/Spin/按钮 loading | 请求中 |
-| 空数据 | 组件内置空态 / n-empty | 无记录 |
+| 无 dictType | empty 文案；列表受 publicParams 约束 | 直开路由未带类型 |
+| 有类型 | meta code + 复制 | props / query |
+| viewMode 列表/树 | radio；树：关分页 + 展开钮 | handleViewModeChange |
+| expandAll | 树全展/折 | toggleExpandAll |
+| showBack false | 无返回（抽屉态） | prop |
+| CRUD loading/空 | AiCrud | 请求 |
+
+`ROOT_PARENT_CODE=0`；提交/删除前后清字典缓存。
 
 ## 4. 交互步骤
 
-1. 进入 `PAGE.system.dictData`，壳层 `SystemPageLayout` 包裹；组件名 `DictData`。
-2. 按页面顶栏/分段完成主操作（见源码按钮区）。
-3. 行内操作打开详情或编辑；确认类操作走 dialog/message。
-4. 提交成功刷新列表；失败保留表单并提示。
-5. 无全局页面快捷键时，沿用输入框 Enter 查询、Esc 关弹（Naive 默认）等习惯。
-6. 特化：路由页仅挂载 `DictDataPanel`（常由字典类型抽屉复用）。
+1. 从字典类型进入（路由或抽屉）带 `dictType`/`dictName`。
+2. 列表/树切换；树可展开全部。
+3. 新增/编辑：详载；schema 含标签样式 `DICT_TAG_TYPE_OPTIONS` 等。
+4. 复制类型编码；返回类型页或 `emit('close')`。
+5. 成功提交后刷新并 `clearDictCache`。
 
 ## 5. 子组件与数据依赖
 
-- 主要 UI 依赖：`SystemTableCell`。
-- 源码文件行数约：dictData.vue=27，components/DictDataPanel.vue=1042。
-- 仅列影响 UI 的字段：以表格 columns / 表单 schema / 详情描述列表为准（字典 Tag、状态开关、名称/编码主字段）。
+| 依赖 | 用途 |
+|------|------|
+| AiCrudPage | 主 CRUD |
+| SystemTableCell / NTag | 列渲染 |
+| `buildSystemEditCards` | 编辑分区卡 |
+| `getDictData` / `clearDictCache` | 缓存 |
+| props | `dictType` `dictName` `showBack` |
 
 ## 6. 空态 / Loading / 错误
 
-- 空态：AiCrud/NEmpty 默认或页内 content-state。
-- Loading：按钮 `:loading`、表格 loading、局部 `n-spin`；避免整页无意义遮罩。
-- 错误：`$message` / Alert / Empty 重试；只读日志类无编辑提交。
+无类型提示；表空/spin 走 AiCrud；复制失败 Message。
 
 ## 7. 响应式与暗色
 
-- 含 MasterDetail 时 `≤960px` 上下堆叠；含 `isNarrow`/`100vw` 弹层的页面在窄屏改为近全屏。
-- 颜色使用 `--bg-primary` / `--bg-secondary` / `--text-*` / `--border-light` / `--primary-color`；`.dark` 下由主题变量切换。
-- 横向工具条在窄屏允许换行（多数页 `flex-wrap`）。
+头 title-row wrap；全 CSS 变量。暗色边/底随 token。
 
 ## 8. 跨库复刻清单
 
-- [ ] 保留信息架构（主从/Tabs/顶栏上下文）与无额外页面白卡 padding
-- [ ] 保留空态/加载/错误可恢复路径
-- [ ] 系统色走 CSS 变量，暗色可切换
-- [ ] 可替换 Naive 控件为他库，但操作图标与确认链路对齐 DESIGN
-- [ ] 复刻前再读一遍上列源码，核对文案与权限点（`v-hasPermi` / 按钮显隐）
+- [ ] 必须：身份头 + AiCrud；列表/树双模
+- [ ] 必须：弹宽 960、方角头、类型编码复制
+- [ ] 必须：抽屉可关返回钮
+- [ ] 可换：表格实现
+- [ ] Never：页面再外包白卡；头已自带边框

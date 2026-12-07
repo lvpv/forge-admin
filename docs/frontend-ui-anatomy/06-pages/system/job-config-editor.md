@@ -1,71 +1,95 @@
-# 任务编辑器
+# 定时任务编辑器（新建）
 
-**ID**: `PAGE.system.job_config.editor`
+**ID**: `PAGE.system.job_config.editor`  
 **源码**:
-- `forge-admin-ui/src/views/system/job-config.editor.vue`
+- `forge-admin-ui/src/views/system/job-config.editor.vue`（薄：仅挂 `JobConfigWorkbench`）
 - `forge-admin-ui/src/views/system/job-config/components/JobConfigWorkbench.vue`
-**模式/壳**: `PATTERN.custom`；用户壳 + `SystemPageLayout`
+- 分段：`JobBasicSection` / `JobExecutionSection` / `JobScheduleSection` + 策略区
+**模式/壳**: `PATTERN.custom` 三栏工作台；用户壳 + `SystemPageLayout`  
+**姊妹页**: [`job-config-editor-id.md`](./job-config-editor-id.md)（编辑同一 Workbench）
 
 ## 1. 信息架构与结构树
 
 ```text
-.page
-└─ 自定义布局（详见源码 template）
+.job-workbench
+├─ .workbench-toolbar（固定）
+│  ├─ 返回列表（圆 quaternary）
+│  └─ 保存状态 Tag · 取消 · 保存 primary
+├─ [loading] .workbench-loading：大 Spin +「正在加载任务配置」
+└─ [else] .workbench-grid
+   ├─ nav.section-nav（196px）
+   │  └─ 分区钮 ×4：01 基本信息 / 02 执行内容 / 03 执行计划 / 04 运行策略
+   ├─ main.form-column（滚动）
+   │  ├─ Alerts：loadError / partialSaved / completedSchedule
+   │  ├─ NForm label=top
+   │  │  └─ section v-show：basic | execution | schedule | strategy
+   │  └─ .section-actions：上一步 · 进度 · 下一步/保存
+   └─ aside.summary-column（286px）：只读摘要/校验提示
 ```
 
-> 创建路由薄页，主体 `JobConfigWorkbench`（基本信息/调度/执行/预览分段）。
-
-滚动容器：表体/抽屉正文/自定义 scroll 区在组件内部；页面根通常 `height:100%; overflow:hidden` 或交给壳。
+滚动：仅 `.form-column`（`formScrollRef`）；nav/摘要随栅格。
 
 ## 2. 尺寸与样式 Token
 
 | 元素 | 尺寸/色/圆角/边框/字号 | Token 或字面量 |
 |------|------------------------|----------------|
-| 页面容器 | height:100% / 跟随 SystemPageLayout | 壳层 |
-| 色板 | 背景/字色/边框 | `--bg-*` `--text-*` `--border-light` `--primary-color` |
-| 控件尺寸 | 工具按钮多为 size=small | Naive size |
+| toolbar | pad `6 14`；gap 16 | — |
+| grid | `196px minmax(520px,1fr) 286px` | ≤1180：藏摘要 2 列；≤768：nav 横滑 |
+| section-nav | pad `18 12`；gap 6 | — |
+| nav 钮 | pad `8 10`；gap 10；圆角 **6** | active：主色浅底 |
+| nav-step | 28 圆；active 主色底白字 | — |
+| form-column | pad `8 clamp(24px,4vw,56px) 40`；子 max-w **880** | — |
+| section | pad `26 0 24` | heading gap 10 |
+| summary | pad `20 18` | — |
+| 策略双列 | `repeat(2,1fr)` gap 22 | 窄屏单列 |
+| 底栏进度 | grid `minmax(140px,1fr) auto minmax(220px,1fr)` | — |
 
-补充：对照源码 `<style>`；未写死处继承主题与 AiCrud/Naive 默认密度（系统页常用 small）。
+`pageThemeStyle` 可注入任务主题色变量。
 
 ## 3. 状态表
 
 | 状态 | 视觉 | 触发 |
 |------|------|------|
-| 默认列表/主视图 | AiCrud 或自定义主区可见 | 进入路由 |
-| Loading | 表格/Spin/按钮 loading | 请求中 |
-| 空数据 | 组件内置空态 / n-empty | 无记录 |
+| loading | 全屏 spin 区 | 拉详情/初始化 |
+| saving | 保存钮 loading；取消 disabled | handleSave |
+| saveState Tag | 未保存/已保存/失败文案 | saveStateType/Text |
+| activeSection | nav active + 单 section 显 | 点击 nav / 上一步下一步 |
+| partialSaved | warning Alert + 回列表 | 配置已存调度同步失败 |
+| completedSchedule | info Alert；保存默认停用 | 一次性计划已结束 |
+| loadError | error Alert | 加载失败 |
+| canSave | 无保存钮 | 权限 |
+| invokeMode flow | 执行区换流程模型/版本 | JOB_INVOKE_FLOW |
+
+分区 keys：`basic` · `execution` · `schedule` · `strategy`。
 
 ## 4. 交互步骤
 
-1. 进入 `PAGE.system.job_config.editor`，壳层 `SystemPageLayout` 包裹；组件名 `JobConfigCreate`。
-2. 按页面顶栏/分段完成主操作（见源码按钮区）。
-3. 行内操作打开详情或编辑；确认类操作走 dialog/message。
-4. 提交成功刷新列表；失败保留表单并提示。
-5. 无全局页面快捷键时，沿用输入框 Enter 查询、Esc 关弹（Naive 默认）等习惯。
-6. 特化：创建路由薄页，主体 `JobConfigWorkbench`（基本信息/调度/执行/预览分段）。
+1. 新建进入：空表；编辑页带 id 详载（见姊妹页）。
+2. 左 nav 或底「下一步」切换分区（不强制校验步进，保存时整表 rules）。
+3. 执行内容：处理器 vs 流程模型+版本；计划：周期/单次+时区预览。
+4. 策略：并发保护、告警通道、启停与 syncError 展示。
+5. 保存 → 成功回列表；partialSaved 引导「重新同步」。
+6. 取消/返回 → 列表。
 
 ## 5. 子组件与数据依赖
 
-- 主要 UI 依赖：`UserSelectPicker`。
-- 源码文件行数约：job-config.editor.vue=10，job-config/components/JobConfigWorkbench.vue=1778。
-- 仅列影响 UI 的字段：以表格 columns / 表单 schema / 详情描述列表为准（字典 Tag、状态开关、名称/编码主字段）。
+- Workbench props/路由决定 create vs edit。
+- `groupOptions` / `executors` / `flowModelOptions` / `timezoneOptions` 等异步 options。
+- `formRules` + `formRef` 校验。
+- 摘要列跟 form 只读映射。
 
 ## 6. 空态 / Loading / 错误
 
-- 空态：AiCrud/NEmpty 默认或页内 content-state。
-- Loading：按钮 `:loading`、表格 loading、局部 `n-spin`；避免整页无意义遮罩。
-- 错误：`$message` / Alert / Empty 重试；只读日志类无编辑提交。
+加载 spin；loadError；无独立空表（表单页）。
 
 ## 7. 响应式与暗色
 
-- 含 MasterDetail 时 `≤960px` 上下堆叠；含 `isNarrow`/`100vw` 弹层的页面在窄屏改为近全屏。
-- 颜色使用 `--bg-primary` / `--bg-secondary` / `--text-*` / `--border-light` / `--primary-color`；`.dark` 下由主题变量切换。
-- 横向工具条在窄屏允许换行（多数页 `flex-wrap`）。
+断点 1180 / 768 改栅格；mobile toolbar pad 收紧。色走 token + pageThemeStyle。
 
 ## 8. 跨库复刻清单
 
-- [ ] 保留信息架构（主从/Tabs/顶栏上下文）与无额外页面白卡 padding
-- [ ] 保留空态/加载/错误可恢复路径
-- [ ] 系统色走 CSS 变量，暗色可切换
-- [ ] 可替换 Naive 控件为他库，但操作图标与确认链路对齐 DESIGN
-- [ ] 复刻前再读一遍上列源码，核对文案与权限点（`v-hasPermi` / 按钮显隐）
+- [ ] 必须：三栏（nav | 表单滚 | 摘要）+ 四分区文案
+- [ ] 必须：partialSaved / completedSchedule 告警语义
+- [ ] 必须：底栏步进与顶栏保存双入口
+- [ ] 可换：分区组件实现
+- [ ] Never：把四段塞进单 Tab 丢失左侧步骤导航
