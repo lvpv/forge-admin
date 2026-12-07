@@ -21,15 +21,14 @@
 | 1 | [主题](./01-theme/design-tokens.md) | Token、运行时、外观、Uno/图标 |
 | 2 | [壳层布局](./02-shell-layouts/catalog.md) | 12 种可切换壳 + 公共 Chrome |
 | 3 | [页面模式](./03-page-patterns/pattern-index.md) | MasterDetail、AiCrud、卡片网格… |
-| 4 | [组件](./04-components/index.md) | 工作台、表单表、选择器、模板 |
+| 4 | [组件](./04-components/index.md) · [深稿 deep/](./04-components/deep/master-detail-workspace.md) | 工作台、表单表、选择器、模板；公共/表单写透 |
 | 5 | [交互](./05-interactions/toolbar-and-ops.md) | 工具栏、加载空态、动效、响应式 |
 | 6 | [页面索引](./06-pages/index.md) | 按域检索约 143 个可路由页 |
 | 7 | [低代码](./07-designers/lowcode-builder.md) · [表单](./07-designers/form-designer.md) · [审批流](./07-designers/flow-designer.md) · [打印](./07-designers/print-designer.md) · [业务过程](./07-designers/business-process-designer.md) | 设计器解剖（含 DESIGN §11） |
 | 8 | [菜谱索引](./08-recipes/index.md) · [cookbook](./08-recipes/cookbook.md) | 高频拼装场景 |
-| 9 | [量化总表](./09-catalogs/layout-taxonomy.md) · [交互](./09-catalogs/interaction-taxonomy.md) · [样式](./09-catalogs/style-taxonomy.md) | 有多少种布局/交互/样式配方 |
-| — | [深稿模板](./09-catalogs/deep-template.md) | 每个独立设计写透的固定章节 |
+| 9 | [布局总表](./09-catalogs/layout-taxonomy.md) · [交互](./09-catalogs/interaction-taxonomy.md) · [样式](./09-catalogs/style-taxonomy.md) · [深稿模板](./09-catalogs/deep-template.md) | 布局/交互/样式量化 + 写透章节约定 |
 
-深稿示例：[用户管理](./06-pages/system/user.md) · [MasterDetailWorkspace](./04-components/deep/master-detail-workspace.md)（其余页面/组件按同模板持续补全）。
+组件深稿入口见 [04-components/index](./04-components/index.md)「深稿」列（MasterDetail、PremiumTree、AiCrud、IconSelector、Flow 任务等）。
 
 ## 配方 ID 约定
 
