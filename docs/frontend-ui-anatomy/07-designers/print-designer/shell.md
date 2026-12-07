@@ -33,3 +33,44 @@ printDesignerStore；draftStorage；history。
 
 ## 8. 跨库复刻清单
 - [ ] 协议/分页先定再可视化
+
+## 深稿补强
+
+### 结构树
+
+```text
+PrintDesigner
+├─ PrintDesignerToolbar（保存/预览/撤销/缩放/格线…）
+├─ 左：PrintElementPalette + PrintFieldTree/Picker + PrintSectionList
+├─ 中：PrintCanvas + Ruler + Overlay + MiniMap + Calibration 入口
+└─ 右：PaperPanel 与/或 PropertyTabsPanel
+```
+
+### Token
+
+| 区域 | 值 |
+|------|----|
+| 工具条 | 紧凑 icon+文案；主操作 primary |
+| 左库项 | 可拖；字段树可折叠 |
+| 右栏宽 | 可拖拽分隔；表单 size=small |
+
+### 交互
+
+1. 选数据源/字段目录 → 拖元素。
+2. 改纸张与边距（Paper）。
+3. 选元素改绑定/几何/样式（即时 history）。
+4. 预览 / 校准套打底图。
+
+### 状态
+
+| canManage | 写入口 |
+|-----------|--------|
+| true | 全开 |
+| false | 只读浏览 |
+
+### 跨库复刻
+
+- [ ] 三栏壳 + mm 坐标
+- [ ] 右栏 Tab 重置策略（identity）
+- [ ] 字段目录与 Binding 错误提示
+

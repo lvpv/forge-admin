@@ -63,3 +63,21 @@ store 表元素；PrintFieldPicker。
 - 属性修改多走 `store.patchSelected` / `patchSurface` / `execute(doc=>…)`，**即时写入并进 history**（与流程抽屉 draft 不同）。
 - `canManage=false` 时控件禁用或隐藏写入口。
 - 无选中：部分 Tab 退回纸张/区块几何或占位 tip。
+
+## 11. canManage 与只读
+
+- 宿主传入或 store 标记 `canManage=false` 时：所有写控件 disabled，拖拽落点关闭。
+- 预览态可只读打开同一文档快照，不进 history。
+
+## 12. 元素 type 显隐速查
+
+| type / surface | 基础 Tab 主要面板 |
+|----------------|-------------------|
+| TEXT / 文本表面 | Binding + Geometry |
+| IMAGE/HTML/条码/码/页码/形状 | Binding(视 binding) + Geometry；高级 Options |
+| DESCRIPTIONS | DescriptionsPanel + Geometry |
+| DATA_TABLE / TABLE 表面 | TablePanel（无 Binding）+ Geometry |
+| STATIC_TABLE | StaticTablePanel + Geometry |
+| PAGE_BREAK | Geometry 帮助文案 |
+| 无选中 | Paper 或表面高度/间距 |
+

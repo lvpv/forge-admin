@@ -3,52 +3,83 @@
 **ID**: `DESIGNER.flow`  
 **源码**: `components/flow-designer/`（`DingFlowDesigner.vue`、`canvas/`、`nodes/`、`panel/`、`shelf/`、`viewer/`）  
 **入口页**: `views/flow/design.vue`（可切 BPMN `FlowModeler`）  
-**依据**: DESIGN §11  
+**依据**: DESIGN §11；偏好 §6（业务文案优先，表达式进高级）
 
 **写透分册**：[flow-designer/](./flow-designer/README.md) — [画布](./flow-designer/canvas.md) · [节点](./flow-designer/nodes.md) · [节点架](./flow-designer/shelf.md) · [面板索引](./flow-designer/panels.md)
 
-## 结构
+## 1. 信息架构与结构树
 
 ```text
 顶栏 FlowCanvasHeader：返回 / 名称 / 保存发布 / 撤销重做
 左 NodeShelf：节点库（NODE_MENU_GROUPS 基础+高级）
 中 FlowCanvas：节点层 + EdgeLayer（线在节点下）
-右 NodeConfigDrawer：左导航+右表单的「更多设置」
-角：缩放、适应画布；模式工具条 CanvasModeToolbar
+右 NodeConfigDrawer：draft 编辑；底取消/保存
+角：缩放、适应画布；CanvasModeToolbar（选择/连线）
 ```
 
-## 节点视觉
+## 2. 尺寸与样式 Token
 
-- 白底、中性边框、**6px** 圆角；约 **200×56** 双行（图标+标题/摘要）
-- 类型色仅小图标：发起蓝 / 审批琥珀 / 条件绿 / 抄送紫 — 统一 `node-presentation.js`
-- 选中与主操作仍用全局主题色；无左侧色条、无彩色整卡
+| 元素 | 值 |
+|------|----|
+| 节点卡 | ≈200×56；白底；中性边；**r6**；类型色仅小图标 |
+| 端口 / 选中端点 | ~6px / r≈4.5 |
+| 添加钮 | 22×22 |
+| 主线 / 回退 | `#5b6f86` 实线 / 浅灰蓝虚线；绕卡 ≈12px |
+| 自动布局 | 垂直 ~72（分支标 84）、水平 ~96 |
+| 配置抽屉 | 宽默认 400；`min(400,max(320,vw-16))` |
 
-## 画布交互
+类型色表见 [nodes.md](./flow-designer/nodes.md)（`node-presentation.js`）。
+
+## 3. 画布交互
 
 | 动作 | 行为 |
 |------|------|
-| 拖入节点 | 从 shelf 放到画布 |
-| 拖节点 | 对齐辅助线+轻吸附；碰撞松手就近让位 |
-| 连线 | 端口手动连；锚点 ~6px；选中端点 r≈4.5 可改接 |
-| 选中节点 | 右侧「添加」22×22；与「更多」同规格 |
-| 添加菜单 | 与 shelf 同组；含「连接线」工具 |
-| 网关加分支 | 旁侧按钮+紧邻浮层箭头锚点 |
-| Delete | 删线/拐点；普通节点删后重连；网关软删 |
-| 自动布局 | 垂直 ~72px（分支标注 84）、水平 ~96；可撤销 |
+| 拖入节点 | shelf → 画布游离节点 |
+| 拖节点 | 对齐辅助线+轻吸附；碰撞松手让位 |
+| 连线 | 端口或连线工具；预览线 |
+| 选中 | 旁「＋」；更多设置开抽屉 |
+| 网关加分支 | BranchAddButton + 浮层 |
+| Delete | 删线/拐点；普通节点重连；网关软删 |
+| 自动布局 | 可撤销；历史约 50 |
 
-## 连线样式
+## 4. 属性面板要点
 
-- 主线灰蓝实线 `#5b6f86`；回退浅灰蓝虚线
-- 线层 z 低于节点；预览/对齐线可更高
-- 绕卡间距约 12px；减少交叉
+- **draft 语义**：改配置不即时脏写画布；保存才 `updateNode` / `updateEdge`。
+- Approver：segment 四 Tab（审批办理 / 表单权限 / 审批权限 / 扩展）；会签仅多人场景显示。
+- Condition：审批结果卡片 + 字段规则 + 高级表达式；parallel 仅分支列表。
+- 抄送/监听/脚本/服务：业务入口与开发者高级分离。
 
-## 属性面板
+逐文件深稿见 [panels.md](./flow-designer/panels.md)。
 
-- 左导航紧凑单行；状态进 meta
-- 字段限宽左对齐
-- 面板模块：审批人/多人/权限/表单权限/条件/抄送/逾期/监听/脚本/服务/子过程/打印策略/合并审批 Modal 等
-- 每个面板文件用途见 [panels.md](./flow-designer/panels.md)（含 `NodeConfigDrawer`、`ApproverConfig`、`ConditionConfig` 等深稿）
+## 5. 状态表
 
-## 跨库复刻
+| 状态 | 视觉 | 触发 |
+|------|------|------|
+| 编辑 draft | 抽屉已改、卡片未变 | 打开配置 |
+| 已保存 | 摘要刷新 | 抽屉保存 |
+| readonly | 无底栏、禁拖 | 查看器 |
+| 连线模式 | 预览线 | toolbar |
 
-先实现自由画布+端口连线+节点卡片密度，再移植 BPMN 往返；颜色只维护一份 presentation 表。
+## 6. 空态 / Loading / 错误
+
+仅发起/结束时弱引导添加；条件无出边提示先连线；外置表单目录失败 NAlert。
+
+## 7. 响应式与暗色
+
+缩放手势；抽屉缩宽；暗色 token；线色保持可辨。
+
+## 8. 跨库复刻清单
+
+- [ ] 自由画布 + 端口 + 正交线（线在节点下）
+- [ ] NodeCard 密度与类型色表
+- [ ] Drawer draft 保存语义
+- [ ] 业务文案优先于 SpEL
+- [ ] shelf 与 AddNodePopover 菜单同源
+
+## 9. 与业务过程设计器
+
+审批流直接编 BPMN 友好 flowJson；业务过程 `APPROVAL` 节点引用本设计器产物并钉版本。勿混端口模型。
+
+## 10. 阅读顺序
+
+总述 → canvas → shelf/nodes → panels → `panel-ApproverConfig` / `panel-ConditionConfig`。

@@ -66,3 +66,13 @@ PrintCanvas
 ## 10. 快捷操作
 
 右键：复制、旋转、镜像、层级、锁定（与 ElementOptions 一致）。
+
+## 11. 标尺与缩放
+
+- 标尺单位 mm；zoom 变化时刻度重算。
+- MiniMap 拖视口；ActionBar 提供对齐/层级快捷，与几何面板多选工具互补。
+
+## 12. 表格内编辑
+
+- DATA_TABLE：列与数据区可进 PrintDataTableDesigner。
+- STATIC_TABLE：单元格选中态与 StaticTablePanel / 样式边框联动（选中格写 cell style）。

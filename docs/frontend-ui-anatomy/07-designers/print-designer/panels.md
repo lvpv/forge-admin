@@ -37,3 +37,18 @@
 ## 跨库复刻
 
 先 Paper + Geometry + Text + Binding，再表与描述列表。
+
+## 显隐矩阵（补）
+
+| 选中 | 基础 Tab |
+|------|----------|
+| 无 | Paper / 表面几何 |
+| TEXT 等 | Binding + Geometry |
+| DESCRIPTIONS | Descriptions + Geometry |
+| DATA_TABLE | Table + Geometry |
+| STATIC_TABLE | StaticTable + Geometry |
+| 任意元素 | 样式/边框 Text；高级 Options |
+
+## 与流程面板差异
+
+打印属性 **无「保存」按钮**，每次 patch 进 history；流程节点配置则 draft 后保存。
