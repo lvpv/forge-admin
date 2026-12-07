@@ -15,7 +15,6 @@
 | `PATTERN.dashboard-metrics` | 指标仪表盘 | 首页欢迎区、系统概览、统计入口 | [dashboard-metrics.md](./dashboard-metrics.md) |
 | `PATTERN.designer-shell` | 全屏设计器壳 | 流程/表单/低代码/打印等 `layout: empty` | [designer-shell.md](./designer-shell.md) |
 | `PATTERN.auth-empty-shell` | 鉴权与空壳页 | 登录、OAuth 回调、403/404 | [auth-empty-shell.md](./auth-empty-shell.md) |
-| `PATTERN.task-card-list` | 流程任务卡片列表 | 待办/已办/抄送/发起 + workspace | [task-card-list.md](./task-card-list.md) |
 | `PATTERN.portal-runtime` | 应用门户运行 | application-portal / runtime | 见 [06-pages/app-center](../06-pages/app-center.md) |
 
 ## 选用建议
