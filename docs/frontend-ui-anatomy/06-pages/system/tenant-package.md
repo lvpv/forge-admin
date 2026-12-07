@@ -9,143 +9,60 @@
 
 ```text
 .system-tenant-package-page
-└─ AiCrudPage api=/system/tenant-package modal≈960px
+└─ AiCrudPage api=`/system/tenant-package` modal≈960px add「新增套餐」
 ```
 
+> 套餐 AiCrud modal 960；菜单/资源打包。
 
-
-滚动容器：表体/抽屉正文/自定义 scroll 区在组件内部；页面根通常 `height:100%; overflow:hidden` 或交给壳。
+滚动：表体/抽屉/卡片内部滚动；页面根交给壳，勿重复叠加白卡 padding（本页若自带页头说明除外）。
 
 ## 2. 尺寸与样式 Token
 
 | 元素 | 尺寸/色/圆角/边框/字号 | Token 或字面量 |
 |------|------------------------|----------------|
-| 编辑/表单弹宽 | 960px | modal-width |
-| 样式字面量（摘录） | 90,
-    render: row => h(DictTag, { options: DEFAULT_FLAG_OPTIONS, value: row.isDefault, size: 'small', forceTag: true }),
-  },
-  {
-    prop: 'packageStatus',
-    label: '状态',
-    width: 100,
-    render: row => h(DictTag, { dictType: NORMAL_DISABLE_DICT, value: row.packageStatus, size: 'small' }),
-  },
-  {
-    prop: 'sort',
-    label: '排序',
-    width: 80,
-  },
-  {
-    prop: 'description',
-    label: '说明',
-    minWidth: 220,
-  },
-  {
-    prop: 'action',
-    label: '操作',
-    width: 140,
-    fixed: 'right',
-    actions: [
-      {
-        label: '编辑',
-        key: 'edit',
-        onClick: row => crudRef.value?.showEdit(row),
-        visible: () => userStore.isAdmin,
-      },
-      {
-        label: '删除',
-        key: 'delete',
-        type: 'error',
-        onClick: row => crudRef.value?.handleDelete(row),
-        visible: () => userStore.isAdmin,
-        disabled: row => Number(row?.isDefault) === 1,
-        disabledReason: '默认套餐不能删除',
-      },
-    ],
-  },
-])
+| 编辑弹宽 | 960px | modal-width |
+| 样式尺寸摘录 | 100% | scoped CSS |
+| 密度 | 系统页常用 small；编辑 top label | Naive / AiCrud |
 
-const editSchema = computed(() => createTenantPackageEditSchema({
-  statusOptions: statusOptions.value,
-}))
-
-function toNumberOptions(options = []) {
-  return (options || []).map(item => ({
-    ...item,
-    value: Number(item.value),
-  }))
-}
-
-function handleBeforeRenderDetail(data = {}) {
-  const fields = itemsToFormFields(data.items || [])
-  return {
-    ...data,
-    bootstrapPackages: fields.bootstrapPackages.length ? fields.bootstrapPackages : [...ALL_BOOTSTRAP_CODES],
-    userLimit: fields.userLimit,
-    resourceIds: parseResourceIds(fields.resourceIds),
-  }
-}
-
-function handleBeforeSubmit(formData = {}) {
-  formData.resourceIds = parseResourceIds(formData.resourceIds)
-  formData.items = formFieldsToItems(formData)
-  delete formData.bootstrapPackages
-  delete formData.userLimit
-  delete formData.resourceIds
-  delete formData.resourceIdsText
-  delete formData.itemsSource
-  return formData
-}
-</script>
-
-<style scoped>
-.system-tenant-package-page {
-  height: 100% | 页内 CSS |
-| 控件尺寸 | 工具按钮多为 size=small | Naive size |
-
-补充：对照源码 `<style>`；未写死处继承主题与 AiCrud/Naive 默认密度（系统页常用 small）。
+色板优先 `--bg-primary` / `--bg-secondary` / `--text-*` / `--border-light` / `--primary-color`。
 
 ## 3. 状态表
 
 | 状态 | 视觉 | 触发 |
 |------|------|------|
-| 默认列表/主视图 | AiCrud 或自定义主区可见 | 进入路由 |
-| Loading | 表格/Spin/按钮 loading | 请求中 |
-| 空数据 | 组件内置空态 / n-empty | 无记录 |
-| 错误 | Alert / Empty 重试 | 接口失败 |
+| 默认 | 主列表/主面板 | 进入路由 |
+| Loading | 表 loading / 按钮 loading | 请求中 |
+| 空 | AiCrud/NEmpty 默认 | 无数据 |
 
 ## 4. 交互步骤
 
-1. 进入 `PAGE.system.tenant_package`，壳层 `SystemPageLayout` 包裹；组件名 `SystemTenantPackage`。
-2. 使用 AiCrud 工具栏完成查询/重置/刷新/新增编辑。
-3. 行内操作打开详情或编辑；确认类操作走 dialog/message。
-4. 提交成功刷新列表；失败保留表单并提示。
-5. 无全局页面快捷键时，沿用输入框 Enter 查询、Esc 关弹（Naive 默认）等习惯。
+1. 进入 `PAGE.system.tenant_package`（组件 `SystemTenantPackage`），完成首屏加载。
+2. 使用 AiCrud 查询/重置/刷新与「新增套餐」；行内编辑/删除/详情。
+3. 提交成功刷新列表；失败保留表单并 message。
+4. 套餐 AiCrud modal 960；菜单/资源打包。
+5. 快捷习惯：搜索 Enter；弹层 Esc（若 mask 允许）。
 
 ## 5. 子组件与数据依赖
 
-- 主要 UI 依赖：`DictTag`、`SystemTableCell`。
-- 源码文件行数约：tenant-package.vue=195。
-- AiCrud `api`：`/system/tenant-package`；具体 list/detail/add 见源码 `api-config`。
-- 仅列影响 UI 的字段：以表格 columns / 表单 schema / 详情描述列表为准（字典 Tag、状态开关、名称/编码主字段）。
+- UI 依赖：`DictTag`、`SystemTableCell`。
+- 源码规模：tenant-package.vue≈194 行。
+- AiCrud `api`：`/system/tenant-package`；list/detail/add 见 `api-config`。
+- 影响 UI 的字段：名称/编码/状态字典、时间列、行操作；详情 fields 以页内 columns/schema 为准。
 
 ## 6. 空态 / Loading / 错误
 
-- 空态：AiCrud/NEmpty 默认或页内 content-state。
-- Loading：按钮 `:loading`、表格 loading、局部 `n-spin`；避免整页无意义遮罩。
-- 错误：`$message` / Alert / Empty 重试；只读日志类无编辑提交。
+- 空态：表格内置空 / 无记录提示。
+- Loading：表格与主按钮；避免整页无意义遮罩。
+- 错误：全局 `$message`；详情无数据不渲染 Descriptions 正文。
 
 ## 7. 响应式与暗色
 
-- 含 MasterDetail 时 `≤960px` 上下堆叠；含 `isNarrow`/`100vw` 弹层的页面在窄屏改为近全屏。
-- 颜色使用 `--bg-primary` / `--bg-secondary` / `--text-*` / `--border-light` / `--primary-color`；`.dark` 下由主题变量切换。
-- 横向工具条在窄屏允许换行（多数页 `flex-wrap`）。
+- 含 `isNarrow`/`100vw` 的弹层在窄屏近全屏；工具条允许换行。
+- 暗色跟随 CSS 变量；DictTag/Status 用语义色。
 
 ## 8. 跨库复刻清单
 
-- [ ] AiCrud Schema 驱动：search/columns/editSchema 分离
-- [ ] 保留信息架构（主从/Tabs/顶栏上下文）与无额外页面白卡 padding
-- [ ] 保留空态/加载/错误可恢复路径
-- [ ] 系统色走 CSS 变量，暗色可切换
-- [ ] 可替换 Naive 控件为他库，但操作图标与确认链路对齐 DESIGN
-- [ ] 复刻前再读一遍上列源码，核对文案与权限点（`v-hasPermi` / 按钮显隐）
+- [ ] 保留信息架构与操作链路（含抽屉/详情若有）
+- [ ] AiCrud Schema 三件套（search/columns/edit）
+- [ ] 空/载/错可恢复；无多余页面白卡
+- [ ] 可换控件库；文案与权限点对照源码
