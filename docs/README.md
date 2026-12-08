@@ -16,6 +16,9 @@
 - [Local dev & verify](./guides/local-dev-verify.md) — 本地搭建与改→验证闭环
 - [Quality gates](./guides/quality-gates.md) — 复杂度/重复度回归门禁
 
+## Frontend UI Anatomy
+- [Forge Admin 前端 UI 解剖](./frontend-ui-anatomy/README.md) — 主题 Token、壳层布局、页面模式、组件配方、交互动效、按页索引与设计器全覆盖（跨组件库拼装复刻）
+
 ## References
 - [Region query](./references/region-query.md) — `region_code` / `*ALL` 虚拟区划查询
 
